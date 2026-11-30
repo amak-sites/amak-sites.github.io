@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>שליחת מאמר | אב בית עד הבית</title>
+<style>
+:root{--bg:#050A12;--bg2:#10213A;--ink:#EEF6FF;--acc:#29E3FF;--mute:#b9c6d8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 70% 0%,var(--bg2),var(--bg) 70%);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 18px 60px}a{color:var(--acc)}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 8px}.lead{color:var(--mute);margin:0 0 22px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px}
+label{display:block;font-weight:700;margin:14px 0 6px}label:first-child{margin-top:0}
+.hint{font-weight:400;color:var(--mute);font-size:14px}
+input,textarea{width:100%;font:inherit;color:#111;background:#fff;border:2px solid transparent;border-radius:12px;padding:12px 14px}
+textarea{min-height:240px;resize:vertical}input:focus,textarea:focus{outline:3px solid #ffbf47;outline-offset:2px}
+.count{font-size:13px;color:var(--mute);margin-top:4px}
+button{margin-top:18px;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--acc);color:#04121c;font:700 18px/1 inherit;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center}
+button:focus-visible{outline:3px solid #ffbf47;outline-offset:3px}
+.err{color:#ffb4b4;font-size:15px;margin-top:10px;min-height:1.2em}
+.how{margin-top:22px;color:var(--mute);font-size:15px}.how li{margin-bottom:6px}
+.demo{display:inline-block;margin-bottom:14px;padding:5px 12px;border-radius:999px;font-size:13px;border:1px solid rgba(41,227,255,.5);background:rgba(41,227,255,.12)}
+</style></head><body>
+<main id="main">
+<a class="back" href="../">→ חזרה לאתר</a>
+<span class="demo">דוגמה לעמוד שיהיה רק שלך</span>
+<h1>שליחת מאמר לאתר</h1>
+<p class="lead">כותבים כאן מאמר או טיפ, לוחצים "שליחה", ואסתר עוברת עליו ומעלה אותו לאתר.</p>
+<form class="card" id="f" novalidate>
+  <label for="t">כותרת <span class="hint">(מה מחפשים בגוגל, למשל "איך יודעים שיש נזילה בקיר")</span></label>
+  <input id="t" name="t" required maxlength="120" autocomplete="off">
+  <label for="b">המאמר <span class="hint">(אפשר גם בנקודות, אני מסדרת)</span></label>
+  <textarea id="b" name="b" required aria-describedby="cnt"></textarea>
+  <div class="count" id="cnt" aria-live="polite">0 מילים</div>
+  <label for="img">תמונה <span class="hint">(לא חובה, את התמונה שולחים אחרי זה בוואטסאפ)</span></label>
+  <input id="img" name="img" placeholder="למשל: תמונה של הקיר לפני ואחרי" autocomplete="off">
+  <button type="submit"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.6-.1 1.2z"/></svg>שליחה לאסתר</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<ol class="how">
+  <li>שולחים מאמר אחד בשבוע.</li>
+  <li>אסתר מתקנת ניסוח, מוסיפה כותרות שגוגל אוהב, ומעלה לאתר.</li>
+  <li>כל מאמר הוא עוד עמוד שבו לקוחות מוצאים אותך בגוגל.</li>
+</ol>
+</main>
+<script>
+var f=document.getElementById('f'),t=document.getElementById('t'),b=document.getElementById('b'),img=document.getElementById('img'),cnt=document.getElementById('cnt'),err=document.getElementById('err');
+b.addEventListener('input',function(){var n=b.value.trim()?b.value.trim().split(/\s+/).length:0;cnt.textContent=n+' מילים';});
+f.addEventListener('submit',function(e){e.preventDefault();
+  if(!t.value.trim()){err.textContent='חסרה כותרת';t.focus();return;}
+  if(b.value.trim().length<40){err.textContent='המאמר קצר מדי';b.focus();return;}
+  err.textContent='';
+  var msg='מאמר חדש לאתר - אב בית עד הבית\n\nכותרת: '+t.value.trim()+'\n\n'+b.value.trim()+(img.value.trim()?'\n\nתמונה: '+img.value.trim():'');
+  window.open('https://wa.me/972539232024?text='+encodeURIComponent(msg),'_blank','noopener');});
+</script>
+</body></html>
