@@ -1,0 +1,1315 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>אומנות הצבע | חידוש מטבחים וארונות במגדל העמק</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+/* One template, three skins, so two contractors in the same city never get the same site.
+   paint    - dark plaster studio. Motif: a paint roller stroke; hero is a wall elevation the visitor repaints.
+   schedule - drafting paper. Motif: a project schedule bar; hero is a Gantt that runs to the agreed finish date.
+   shade    - lime-washed stone. Motif: slat shadows; hero is a pergola whose shadow follows the sun.
+   Each skin is a deliberate single look (set by the business, not the viewer), so colours are fixed per skin. */
+:root{
+  --bg:#151412; --surface:#1D1B18; --raise:#25221E; --fg:#EFE9DF; --muted:#A99F92; --line:#36312B;
+  --cta:#E3AB3C; --on-cta:#1A1306; --motif:#E3AB3C; --wall:#EDE6DA; --wall-ink:#1E1C19;
+  --f-display:"Secular One","Assistant",system-ui,sans-serif;
+  --f-body:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --radius:14px;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --gut-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+:root[data-skin="schedule"]{
+  --bg:#F1F1EC; --surface:#FBFBF8; --raise:#E7E7E0; --fg:#111314; --muted:#565B5F; --line:#D4D4CB;
+  --cta:#F2C200; --on-cta:#111314; --motif:#111314;
+  --f-display:"Heebo",system-ui,sans-serif; --f-body:"Heebo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:4px; color-scheme:light;
+}
+:root[data-skin="shade"]{
+  --bg:#E4E9E0; --surface:#EEF1EA; --raise:#D8DFD3; --fg:#17231B; --muted:#4E5D52; --line:#C3CDBF;
+  --cta:#24513A; --on-cta:#FFFFFF; --motif:#17231B; --slat:#8B5E36; --sky1:#CFE0E6; --sky2:#EEF1EA;
+  --f-display:"Suez One","Frank Ruhl Libre",Georgia,serif; --f-body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:22px; color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.7 var(--f-body);direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--motif);outline-offset:3px;border-radius:4px}
+:root[data-skin="paint"] :focus-visible{outline-color:var(--cta)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut-r);position:relative}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;letter-spacing:.02em}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+p{margin:0}
+h2{font:400 clamp(40px,6vw,74px)/1 var(--f-display)}
+:root[data-skin="schedule"] h2{font-weight:900;letter-spacing:-.035em;line-height:.95}
+.eyebrow{font:500 13px/1.2 var(--f-body);letter-spacing:.12em;color:var(--muted)}
+
+/* ---------- motif marks (one per skin) ---------- */
+.mark{display:flex;align-items:center;gap:14px;min-height:22px;color:var(--muted);font:500 13px/1.2 var(--f-body);letter-spacing:.1em}
+.mark b{font-weight:500;white-space:nowrap}
+/* paint: a roller stroke */
+.mark .stroke{width:120px;height:18px;flex:none}
+.mark .stroke path{fill:none;stroke:var(--motif);stroke-width:12;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.6,.1,1)}
+.pre .mark .stroke path{stroke-dashoffset:1}
+/* schedule: progress ticks */
+.mark .ticks{display:grid;grid-template-columns:repeat(var(--n,6),18px);gap:3px;flex:none}
+.mark .ticks i{height:10px;background:var(--line)}
+.mark .ticks i.on{background:var(--motif);transition:transform .5s cubic-bezier(.2,.7,.1,1);transform-origin:right}
+.pre .mark .ticks i.on{transform:scaleX(0)}
+/* shade: drifting slat shadow band */
+.mark .slats{flex:1;max-width:200px;height:14px;border-radius:7px;background:repeating-linear-gradient(100deg,color-mix(in srgb,var(--motif) 70%,transparent) 0 6px,transparent 6px 15px);animation:drift 9s linear infinite;opacity:.55}
+@keyframes drift{to{background-position:-150px 0}}
+
+/* ---------- ribbon + header ---------- */
+.ribbon{background:var(--fg);color:var(--bg);font-size:14px;position:relative;z-index:61}
+.ribbon .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:8px}
+.ribbon a{color:var(--bg);opacity:.85;white-space:nowrap}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.brand{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand strong{font:400 24px/1 var(--f-display)}
+:root[data-skin="schedule"] .brand strong{font-weight:900;letter-spacing:-.02em}
+.brand span{font-size:13px;color:var(--muted)}
+.hdr-phone{display:flex;align-items:center;gap:8px;text-decoration:none;min-height:44px;font-size:15px}
+.hdr-phone svg{width:18px;height:18px}
+
+/* ---------- buttons ---------- */
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font:600 17px/1 var(--f-body);text-decoration:none;cursor:pointer;border:0;transition:transform .3s cubic-bezier(.2,.7,.1,1),box-shadow .3s}
+:root[data-skin="schedule"] .btn{border-radius:var(--radius);font-weight:700}
+.btn svg{width:21px;height:21px;flex:none}
+.btn-main{background:var(--cta);color:var(--on-cta);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 34px -14px color-mix(in srgb,var(--cta) 85%,transparent)}
+:root[data-skin="schedule"] .btn-main{box-shadow:4px 4px 0 var(--fg)}
+.btn-main:hover{transform:translateY(-2px)}
+:root[data-skin="schedule"] .btn-main:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--fg)}
+.btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--muted)}
+.rating{display:inline-flex;align-items:center;gap:14px;text-decoration:none;width:fit-content;padding:6px 0}
+.rating .score{font:400 46px/1 var(--f-display)}
+:root[data-skin="schedule"] .rating .score{font-weight:900}
+.rating .stars{color:var(--cta);letter-spacing:2px;font-size:15px}
+:root[data-skin="schedule"] .rating .stars{color:var(--fg)}
+.rating small{display:block;color:var(--muted);font-size:14px}
+
+/* ---------- hero (shared) ---------- */
+.hero{padding-block:44px 36px;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero-copy{display:grid;gap:20px;min-width:0;align-content:start}
+.hero h1{font:400 clamp(58px,9.5vw,128px)/.9 var(--f-display);letter-spacing:-.01em}
+.hero h1 small{display:block;font:500 .3em/1.25 var(--f-body);letter-spacing:.02em;color:var(--muted);margin-top:14px}
+.hero .tag{font-size:clamp(19px,2.1vw,23px);max-width:28ch;line-height:1.45}
+.hero .lede{color:var(--muted);max-width:52ch}
+
+/* paint hero: wall elevation + roller */
+.wall-col{display:grid;gap:14px;min-width:0}
+.wallbox{position:relative}
+.wall{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--raise);border:1px solid var(--line);aspect-ratio:5/4;max-width:100%;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.wall svg{position:absolute;inset:0;width:100%;height:100%}
+.wall .ln{fill:none;stroke:var(--wall-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.wall .lt{fill:none;stroke:var(--wall-ink);stroke-width:1;opacity:.45;transition:stroke .4s}
+.wall .tx{font:500 10.5px var(--f-mono);fill:var(--wall-ink);opacity:.7;transition:fill .4s}
+.wall .roller rect{fill:#2B2824}
+.wall .roller .nap{fill:var(--paint-new,var(--wall))}
+.wall .roller path{fill:none;stroke:#2B2824;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.snap{position:absolute;left:-6%;bottom:-11%;width:44%;margin:0;background:var(--fg);padding:6px 6px 0;box-shadow:0 26px 50px -20px rgba(0,0,0,.7);transform:rotate(-3deg);z-index:3}
+.snap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.snap figcaption{font:500 11px/1.3 var(--f-mono);color:var(--bg);padding:7px 2px 8px;display:flex;justify-content:space-between;gap:8px}
+.paints{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.paints>span{font-size:14px;color:var(--muted)}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .25s}
+.sw button i{width:28px;height:28px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.sw button[aria-pressed="true"]{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.sw button:hover{transform:translateY(-2px)}
+.paint-now{font-size:14px;min-height:1.6em}
+
+/* schedule hero: big statement + gantt */
+.hero-sched .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:end}
+.hero-sched h1{font-weight:900;letter-spacing:-.05em;line-height:.86;font-size:clamp(56px,10vw,138px)}
+.hero-sched h1 small{font-weight:500;letter-spacing:0}
+.hero-sched .side{display:grid;gap:18px;min-width:0;padding-bottom:10px}
+.gantt{margin-top:34px;background:var(--surface);border:1px solid var(--fg);border-radius:var(--radius);overflow-x:auto}
+.gantt-in{min-width:640px;position:relative}
+.g-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--fg);font-size:14px}
+.g-head b{font-weight:700}
+.g-head span{color:var(--muted)}
+.g-row{display:grid;grid-template-columns:190px minmax(0,1fr) 110px;align-items:center;border-bottom:1px solid var(--line);min-height:46px}
+.g-row:last-child{border-bottom:0}
+.g-row .lbl{padding:0 16px;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-row .end{padding:0 12px;font:500 12px var(--f-mono);color:var(--muted);text-align:center;border-inline-start:1px solid var(--line);height:100%;display:grid;place-items:center}
+.g-weeks .lbl,.g-weeks .end{font:500 11px var(--f-mono);color:var(--muted)}
+.track{position:relative;height:100%;min-height:46px;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100% / var(--w,8)) 100%}
+.g-weeks .track{display:grid;grid-template-columns:repeat(var(--w,8),1fr);align-items:center;background:none}
+.g-weeks .track span{font:500 11px var(--f-mono);color:var(--muted);text-align:center}
+.gbar{position:absolute;top:13px;bottom:13px;border:1.5px solid var(--fg);background:repeating-linear-gradient(-45deg,transparent 0 5px,color-mix(in srgb,var(--fg) 14%,transparent) 5px 6px)}
+.gbar i{position:absolute;inset:0 0 0 auto;width:calc(var(--p,0) * 100%);background:var(--fg)}
+.today{position:absolute;top:0;bottom:0;width:2px;background:var(--cta);box-shadow:0 0 0 1px var(--fg);pointer-events:none;z-index:2}
+.today::before{content:"היום";position:absolute;top:2px;transform:translateX(50%);right:0;background:var(--cta);color:var(--on-cta);font:700 11px/1 var(--f-body);padding:3px 6px;border:1px solid var(--fg);white-space:nowrap}
+.flag{position:absolute;top:0;bottom:0;border-inline-start:2px dashed var(--fg)}
+.stamp{position:absolute;inset-inline-end:14px;bottom:12px;z-index:3;border:2px solid var(--fg);padding:6px 12px;font:900 15px/1.1 var(--f-display);background:var(--cta);color:var(--on-cta);transform:rotate(-4deg) scale(.6);opacity:0;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.stamp.on{transform:rotate(-4deg) scale(1);opacity:1}
+.stamp small{display:block;font:500 11px var(--f-mono)}
+.g-note{font-size:13px;color:var(--muted);margin-top:10px}
+.g-row .end.done{color:var(--fg)}
+
+/* shade hero: pergola + sun */
+.hero-shade{padding-top:30px}
+.hero-shade .hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.hero-shade h1{line-height:.95}
+.scene{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--surface);border:1px solid var(--line);aspect-ratio:4/3.2;max-width:100%;box-shadow:0 40px 70px -46px rgba(20,40,25,.55)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .post{fill:var(--slat-c,var(--slat));transition:fill .5s}
+.scene .slat{stroke:var(--slat-c,var(--slat));stroke-width:3.2;stroke-linecap:round;transition:stroke .5s}
+.scene .beam{fill:var(--slat-c,var(--slat));transition:fill .5s}
+.scene .edge{fill:none;stroke:color-mix(in srgb,var(--fg) 55%,transparent);stroke-width:1}
+.scene .floor{fill:#D9D2C2}
+.scene .shadow{stroke:#2A2A22;stroke-opacity:.34;stroke-width:8;stroke-linecap:butt}
+.scene .sun{fill:#F3C24E}
+.scene .sunglow{fill:#F3C24E;opacity:.25}
+.scene .table{fill:#F5F1E8;stroke:color-mix(in srgb,var(--fg) 55%,transparent);stroke-width:1}
+.shade-ui{display:grid;gap:12px;margin-top:14px}
+.time-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.time-row label{font-size:14px;color:var(--muted)}
+.time-row input[type=range]{flex:1;min-width:180px;accent-color:var(--cta);height:44px}
+.time-row output{font:500 18px var(--f-mono);min-width:5ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips>span{font-size:14px;color:var(--muted);margin-inline-end:4px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.chips button i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.chips button[aria-pressed="true"]{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.scene-cap{position:absolute;inset-inline-start:14px;top:12px;font:500 12px var(--f-mono);color:var(--fg);background:color-mix(in srgb,var(--surface) 80%,transparent);padding:5px 9px;border-radius:999px;direction:rtl}
+
+/* ---------- stats band ---------- */
+.band{border-block:1px solid var(--line);background:var(--surface)}
+:root[data-skin="schedule"] .band{border-color:var(--fg)}
+.band .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:20px 18px;border-inline-start:1px solid var(--line);min-width:0}
+.stat:first-child{border-inline-start:0}
+.stat b{display:block;font:400 40px/1 var(--f-display)}
+:root[data-skin="schedule"] .stat b{font-weight:900;letter-spacing:-.03em}
+.stat span{color:var(--muted);font-size:14px}
+
+/* ---------- film ---------- */
+.film{position:relative;height:clamp(420px,70vh,700px);background:#0B0B0A;color:#F4F2EE;overflow:hidden;isolation:isolate}
+:root[data-skin="shade"] .film{margin-inline:var(--gut);border-radius:var(--radius);margin-block:28px 0}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04)}
+.slide.on img{animation:kb 7s linear forwards}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-2%,-1%)}}
+.film::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.2) 45%,transparent 65%)}
+.film-ui{position:absolute;inset:auto 0 0;z-index:3;padding-block:0 28px}
+.film-ui .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end}
+.film .mark{color:rgba(244,242,238,.75)}
+:root[data-skin="schedule"] .film .mark .ticks i{background:rgba(255,255,255,.25)}
+.film-cap{font:400 clamp(28px,4vw,52px)/1.08 var(--f-display);margin-top:10px;min-height:2.2em;max-width:22ch;text-wrap:balance}
+.film-meta{display:flex;gap:14px;margin-top:8px;color:rgba(244,242,238,.72);font-size:14px;flex-wrap:wrap}
+.film-nav{display:flex;gap:8px}
+.film-nav button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#F4F2EE;cursor:pointer;display:grid;place-items:center}
+.film-nav svg{width:20px;height:20px}
+
+section{padding-block:84px}
+.sec-head{display:grid;gap:14px;margin-bottom:40px;max-width:780px}
+.sec-head p{color:var(--muted);max-width:60ch}
+
+/* ---------- services ---------- */
+.svc{display:grid;gap:0}
+.svc .it{min-width:0;position:relative}
+.svc h3{font:400 clamp(26px,3vw,36px)/1.1 var(--f-display)}
+.svc p{color:var(--muted)}
+/* paint: two columns, chip of paint per row */
+:root[data-skin="paint"] .svc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:1px solid var(--line)}
+:root[data-skin="paint"] .svc .it{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;padding:26px 0;border-bottom:1px solid var(--line)}
+:root[data-skin="paint"] .svc .chip{grid-row:span 2;width:34px;height:34px;border-radius:50%;margin-top:4px;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+:root[data-skin="paint"] .svc .it::after{content:"";position:absolute;bottom:-1px;inset-inline:0;height:3px;background:var(--motif);transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+:root[data-skin="paint"] .svc .it:hover::after{transform:scaleX(1)}
+/* schedule: spec table */
+:root[data-skin="schedule"] .svc{border-top:2px solid var(--fg)}
+:root[data-skin="schedule"] .svc .it{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+:root[data-skin="schedule"] .svc .code{font:500 13px var(--f-mono);color:var(--muted)}
+:root[data-skin="schedule"] .svc h3{font-weight:800;letter-spacing:-.02em}
+:root[data-skin="schedule"] .svc .chip{display:none}
+:root[data-skin="paint"] .svc .code,:root[data-skin="shade"] .svc .code{display:none}
+/* shade: cards under slat shadow */
+:root[data-skin="shade"] .svc{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+:root[data-skin="shade"] .svc .it{background:var(--surface);border-radius:var(--radius);padding:26px 24px 28px;display:grid;gap:10px;overflow:hidden;border:1px solid var(--line)}
+:root[data-skin="shade"] .svc .it::before{content:"";position:absolute;inset:-20% -30% auto auto;width:80%;height:70%;background:repeating-linear-gradient(110deg,color-mix(in srgb,var(--motif) 9%,transparent) 0 10px,transparent 10px 24px);transform:rotate(8deg);pointer-events:none;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+:root[data-skin="shade"] .svc .it:hover::before{transform:rotate(8deg) translateX(-30px)}
+:root[data-skin="shade"] .svc .chip{display:none}
+:root[data-skin="shade"] .svc h3{position:relative}
+
+/* ---------- reviews ---------- */
+.quotes{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.q{margin:0;padding:28px 0 28px 30px;display:grid;gap:14px;align-content:start;min-width:0}
+.q:first-child{grid-row:span 2;border-left:1px solid var(--line);padding-left:40px}
+.q:not(:first-child){padding-right:32px;padding-left:0}
+.q:nth-child(3){border-top:1px solid var(--line)}
+.q blockquote{margin:0;font:400 21px/1.55 var(--f-body)}
+.q:first-child blockquote{font:400 clamp(26px,3vw,36px)/1.3 var(--f-display)}
+:root[data-skin="schedule"] .q:first-child blockquote{font-weight:800;letter-spacing:-.02em}
+.q blockquote::before{content:"״";display:block;font:400 70px/.6 var(--f-display);color:var(--motif);height:28px}
+.q footer{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+.q footer .stars{color:var(--cta);letter-spacing:2px}
+:root[data-skin="schedule"] .q footer .stars{color:var(--fg)}
+.q mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--cta) 55%,transparent) 58%);color:inherit}
+.allrev{display:inline-flex;margin-top:22px;color:var(--muted);font-size:15px;min-height:44px;align-items:center}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
+.step{display:grid;gap:10px;align-content:start;min-width:0}
+.step .n{font:400 64px/1 var(--f-display);color:transparent;-webkit-text-stroke:1.2px var(--muted)}
+.step h3{font:400 26px/1.15 var(--f-display)}
+.step p{color:var(--muted);font-size:16px}
+:root[data-skin="schedule"] .steps{gap:0;border:1px solid var(--fg);background:var(--surface)}
+:root[data-skin="schedule"] .step{padding:20px 18px 24px;border-inline-start:1px solid var(--line)}
+:root[data-skin="schedule"] .step:first-child{border-inline-start:0}
+:root[data-skin="schedule"] .step .n{font:500 12px var(--f-mono);color:var(--muted);-webkit-text-stroke:0;display:flex;gap:8px;align-items:center}
+:root[data-skin="schedule"] .step .n::after{content:"";flex:1;height:8px;background:var(--fg);transform-origin:right;transform:scaleX(calc(var(--i) / 4))}
+:root[data-skin="schedule"] .step h3{font-weight:800;letter-spacing:-.02em}
+:root[data-skin="shade"] .steps{grid-template-columns:1fr;gap:0;max-width:820px;border-inline-start:2px solid var(--line);padding-inline-start:28px}
+:root[data-skin="shade"] .step{grid-template-columns:70px minmax(0,1fr);column-gap:20px;padding:18px 0;position:relative}
+:root[data-skin="shade"] .step::before{content:"";position:absolute;inset-inline-start:-37px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--cta);box-shadow:0 0 0 5px var(--bg)}
+:root[data-skin="shade"] .step .n{grid-row:span 2;font-size:48px}
+:root[data-skin="shade"] .step p{grid-column:2}
+
+/* ---------- placeholder gallery ---------- */
+.gallery{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:200px;gap:14px}
+.gallery figure{margin:0;position:relative;border-radius:var(--radius);overflow:hidden;background:var(--surface);border:1px dashed var(--muted)}
+.gallery figure:first-child{grid-row:span 2}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;color:var(--muted);font-size:15px}
+.ph .mono{display:block;font-size:11px;margin-bottom:4px}
+
+/* ---------- area + hours ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.two h2{margin:14px 0 28px}
+.area{display:flex;flex-wrap:wrap;gap:10px}
+.area span{padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:16px;background:var(--surface)}
+:root[data-skin="schedule"] .area span{border-radius:var(--radius)}
+.area span.home{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.hours{border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.hours div span:last-child{color:var(--muted)}
+.addr{margin-top:18px;color:var(--muted);font-size:15px}
+
+/* ---------- final ---------- */
+.final{text-align:center;background:var(--surface);border-block:1px solid var(--line);overflow:hidden;position:relative}
+.final h2{font-size:clamp(48px,8.5vw,110px);max-width:15ch;margin-inline:auto}
+.final .ctas{justify-content:center;margin-top:28px}
+.final .phone-big{display:block;margin-top:16px;font:500 20px var(--f-mono);color:var(--muted);direction:ltr}
+:root[data-skin="shade"] .final::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,color-mix(in srgb,var(--motif) 7%,transparent) 0 14px,transparent 14px 34px);animation:drift 14s linear infinite;pointer-events:none}
+.final .wrap{position:relative}
+
+/* ---------- owner offer (demo only) ---------- */
+.offer{background:var(--fg);color:var(--bg)}
+.offer .mark,.offer .muted{color:color-mix(in srgb,var(--bg) 70%,var(--fg))}
+.offer .mark .ticks i{background:color-mix(in srgb,var(--bg) 30%,var(--fg))}
+.offer .mark .ticks i.on,.offer .mark .slats{background-color:transparent}
+:root[data-skin="schedule"] .offer .mark .ticks i.on{background:var(--cta)}
+:root[data-skin="shade"] .offer .mark .slats{background:repeating-linear-gradient(100deg,color-mix(in srgb,var(--bg) 60%,transparent) 0 6px,transparent 6px 15px)}
+.offer-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px}
+.price{display:flex;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.price b{font:400 clamp(90px,12vw,150px)/.8 var(--f-display)}
+:root[data-skin="schedule"] .price b{font-weight:900;letter-spacing:-.04em}
+.price span{padding-bottom:12px}
+.inc{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--fg))}
+.inc li{display:flex;gap:12px;padding:12px 2px;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,var(--fg));font-size:16px}
+.inc li::before{content:"";flex:none;width:14px;height:2px;margin-top:13px;background:var(--cta)}
+.inc li.bonus b{font-weight:700}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.terms div{border:1px solid color-mix(in srgb,var(--bg) 25%,var(--fg));border-radius:var(--radius);padding:18px}
+.terms b{display:block;font:400 25px/1.1 var(--f-display);margin-bottom:6px}
+.terms p{font-size:15px}
+.switch{margin-top:22px;font-size:16px;max-width:62ch}
+.offer .btn-ghost{color:var(--bg)}
+
+footer.site{padding-block:26px 110px;color:var(--muted);font-size:14px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{position:fixed;inset:auto 0 0;z-index:55;display:none;gap:10px;padding:10px var(--gut-r) calc(10px + env(safe-area-inset-bottom,0px)) var(--gut);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bar .btn{flex:1;min-height:50px;font-size:16px;padding:0 14px}
+
+.rv{transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+.rv.pre{transform:translateY(22px)}
+
+@media (max-width:900px){
+  .hero-grid,.hero-sched .hero-grid,.hero-shade .hero-grid{grid-template-columns:1fr}
+  .wall-col,.shade-col{max-width:520px;width:100%;margin-inline:auto}
+  .snap{left:-2%;width:46%}
+  .band .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){border-inline-start:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  :root[data-skin="paint"] .svc{grid-template-columns:1fr}
+  :root[data-skin="schedule"] .svc .it{grid-template-columns:52px minmax(0,1fr);gap:6px 14px}
+  :root[data-skin="schedule"] .svc .it p{grid-column:2}
+  :root[data-skin="shade"] .svc{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  :root[data-skin="schedule"] .step:nth-child(3){border-inline-start:0}
+  :root[data-skin="schedule"] .step:nth-child(n+3){border-top:1px solid var(--line)}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .two,.offer-grid{grid-template-columns:1fr}
+  .terms{grid-template-columns:1fr}
+  .quotes{grid-template-columns:1fr}
+  .q,.q:first-child,.q:not(:first-child){padding:24px 0;border-left:0}
+  .q:not(:first-child){border-top:1px solid var(--line)}
+  .bar{display:flex}
+  .hdr-phone .lbl{display:none}
+}
+@media (max-width:480px){
+  section{padding-block:60px}
+  .steps,:root[data-skin="shade"] .svc{grid-template-columns:1fr}
+  :root[data-skin="schedule"] .step{border-inline-start:0!important;border-top:1px solid var(--line)}
+  :root[data-skin="schedule"] .step:first-child{border-top:0}
+  .gallery{grid-template-columns:1fr;grid-auto-rows:170px}
+  .gallery figure:first-child{grid-row:auto}
+  .stat b{font-size:32px}
+  .film-ui .wrap{grid-template-columns:1fr}
+  .snap{bottom:-14%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv.pre{transform:none}
+  .pre .mark .stroke path{stroke-dashoffset:0}
+  .pre .mark .ticks i.on{transform:none}
+}
+</style>
+<style>:root:root:root,:root:root:root [class*="skin-"]{--bg:#14161A;--surface:#1C1F24;--raise:#262A31;--line:#353A43;--fg:#EEF0F2;--muted:#A7ADB6;--cta:#F2B35B;--on-cta:#1A1206;--motif:#F2B35B}</style>
+
+<div id="app"></div>
+
+<script>
+const SITE = {"demo": true, "template": "template-build.html", "skin": "paint", "slug": "omanut-hatzeva", "business": "אומנות הצבע", "ownerFirst": "שפיק", "heroName": "אומנות הצבע", "heroTrade": "חידוש מטבחים, ארונות ורהיטים בצבע", "trade": "חידוש מטבחים וארונות", "city": "מגדל העמק", "address": "המסגר 7, מגדל העמק", "phone": "050-251-5192", "phoneIntl": "972502515192", "rating": 5.0, "reviews": 4, "googleUrl": "https://www.google.com/maps/place/?q=place_id:ChIJK1tUYopTHBUR4l3AOrfwk64", "tagline": "מטבח חדש, בלי להחליף מטבח.", "intro": "חידוש בצבע של דלתות מטבח, ארונות ורהיטים, באזור התעשייה במגדל העמק. במקום לפרק ולקנות חדש, שפיק מחזיר להם מראה של חדש.", "stats": [{"v": "5.0", "l": "דירוג בגוגל"}, {"v": "4/4", "l": "ביקורות של 5 כוכבים"}, {"v": "7:30-16:30", "l": "ראשון עד שישי"}, {"v": "צבע", "l": "במקום מטבח חדש"}], "reviewsTitle": "מה כותבים על שפיק", "servicesEyebrow": "מה מחדשים", "servicesTitle": "אותו רהיט, מראה חדש", "servicesIntro": "חוסכים את הפירוק, את הפסולת ואת המחיר של חדש.", "services": [{"t": "דלתות מטבח", "d": "חידוש בצבע לכל דלתות המטבח, בגוון שבחרתם."}, {"t": "ארונות וארוניות", "d": "ארון ישן שנראה כמו חדש."}, {"t": "רהיטים", "d": "שידות, שולחנות ורהיטי עץ."}, {"t": "בחירת גוון", "d": "ייעוץ בגוון ובגימור שמתאים לבית."}], "paints": [["לבן שמנת", "#EDE6DA"], ["אפור עשן", "#8D9097"], ["ירוק זית", "#7B8458"], ["כחול לילה", "#2B3A55"], ["חול", "#D9C4A0"], ["אנתרציט", "#3E4145"]], "steps": [{"t": "שולחים תמונה", "d": "תמונה של המטבח או הרהיט בוואטסאפ."}, {"t": "בוחרים גוון", "d": "מתייעצים על הגוון והגימור."}, {"t": "מחיר וזמן", "d": "מחיר טוב ולוח זמנים ברור, לפני שמתחילים."}, {"t": "מקבלים כמו חדש", "d": "עבודה מהירה ומקצועית, ותוצאה שקשה להאמין."}], "processTitle": "מהתמונה ועד המטבח החדש", "quotes": [{"n": "אלינה", "t": "שפיק חידש לי את דלתות המטבח, העבודה הייתה מהירה, מקצועית והתוצאה מושלמת! קיבלתי מטבח חדש.", "h": ["קיבלתי מטבח חדש"]}, {"n": "ליה", "t": "שפיק שיפץ לנו ארונית ישנה שכבר נראתה על הפנים. … אי אפשר להאמין שזאת אותה ארונית!", "h": ["אי אפשר להאמין שזאת אותה ארונית"]}, {"n": "סיגל", "t": "בעל העסק אמין מחיר טוב איכותי מקצועי עומד בזמנים עבודה מצוינת הייתי מרוצה מאוד", "h": ["עומד בזמנים"]}], "galleryPlaceholders": ["מטבח לפני", "מטבח אחרי", "ארונית", "רהיט", "הגימור מקרוב"], "galleryNote": "כאן ייכנסו תמונות לפני ואחרי של העבודות שלך. שולחים 5 תמונות מהטלפון ואני מכניסה אותן.", "area": ["מגדל העמק", "עפולה", "נוף הגליל", "רמת ישי", "יקנעם", "עמק יזרעאל"], "areaTitle": "איפה עובדים", "hours": [["ראשון - שישי", "7:30-16:30"], ["שבת", "סגור"]], "finalTitle": "מה מחדשים אצלכם?", "ctaLabel": "שלחו תמונה לשפיק", "theme": {"--bg": "#14161A", "--surface": "#1C1F24", "--raise": "#262A31", "--line": "#353A43", "--fg": "#EEF0F2", "--muted": "#A7ADB6", "--cta": "#F2B35B", "--on-cta": "#1A1206", "--motif": "#F2B35B"}, "offer": {"title": "האתר הזה יכול להיות באוויר תוך 48 שעות", "lead": "כמו שדיברנו בטלפון, בניתי את האתר הזה בשבילך כדי שתראה איך זה נראה לפני שאתה מחליט. אתה לא צריך לעשות כלום חוץ מלאשר ולשלוח כמה תמונות.", "price": "999", "renewal": "מהשנה השנייה: 349 ₪ לשנה לדומיין, אחסון ותחזוקה. בלי הפתעות.", "includes": ["אתר מותאם לנייד, כמו שאתה רואה כאן", "כתובת (דומיין) בשם העסק לשנה", "אחסון לשנה", "כפתור וואטסאפ וחיוג בכל מסך", "באוויר תוך 48 שעות מהאישור"], "bonuses": ["סידור פרופיל העסק בגוגל מפות", "קישור והודעה מוכנה לבקשת ביקורות מלקוחות", "קוד קיו־אר לרכב ולכרטיס הביקור", "שינוי טקסט או תמונה אחד בחודש, בלי תשלום"], "terms": [{"t": "משלמים רק אחרי", "d": "התשלום רק אחרי שהאתר באוויר ואישרת אותו. לא אהבת? לא משלם."}, {"t": "אתה לא עושה כלום", "d": "שולח 5 תמונות ומאשר טקסט. את כל השאר אני עושה."}], "switchNote": "כבר יש לך אתר? בונה אתרים לוקח בדרך כלל 1,200-7,000 ₪ על הבנייה, ועוד 60-120 ₪ בחודש על אחסון ותחזוקה. כאן זה 999 ₪ לשנה הכל כלול, ו-349 ₪ לשנה מהשנה השנייה. את הכתובת הקיימת מעבירים בלי תשלום.", "cta": "אני רוצה את האתר", "sellerPhoneIntl": "972539232024"}, "photos": []};
+(function(){
+  const S = SITE, skin = ["paint","schedule","shade"].includes(S.skin) ? S.skin : "paint";
+  const root = document.documentElement; root.dataset.skin = skin;
+  const FONTS = {
+    paint:"family=Secular+One&family=Assistant:wght@400;500;600;700",
+    schedule:"family=Heebo:wght@400;500;700;800;900",
+    shade:"family=Suez+One&family=Rubik:wght@400;500;600"
+  };
+  const fl = document.createElement("link"); fl.rel="stylesheet";
+  fl.href = `https://fonts.googleapis.com/css2?${FONTS[skin]}&family=IBM+Plex+Mono:wght@400;500&display=swap`;
+  document.head.appendChild(fl);
+
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const offerTo = S.offerTo || S.ownerFirst || S.business;
+  const wa = `https://wa.me/${S.phoneIntl}?text=${encodeURIComponent(S.waText || `שלום${S.ownerFirst ? " " + S.ownerFirst : ""}, הגעתי מהאתר. אשמח לפרטים`)}`;
+  const waIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>`;
+  const phoneIcon = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>`;
+  const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${d}"/></svg>`;
+  const stars = r => "★★★★★".slice(0, Math.round(r)) + "☆☆☆☆☆".slice(0, 5 - Math.round(r));
+  const photos = (S.photos || []).filter(p => p && p.src);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ctaLabel = S.ctaLabel || "שלחו הודעה בוואטסאפ";
+
+  // motif mark, one shape per skin. i/n = which section of how many (schedule shows it as progress)
+  let secIdx = 0; const SEC_N = 6;
+  const mark = (label) => {
+    secIdx = Math.min(secIdx + 1, SEC_N);
+    if (skin === "paint") return `<div class="mark"><svg class="stroke" viewBox="0 0 120 18" aria-hidden="true"><path pathLength="1" d="M114 9C90 6 60 12 36 8S10 9 6 10"/></svg><b>${esc(label)}</b></div>`;
+    if (skin === "schedule") return `<div class="mark"><span class="ticks" style="--n:${SEC_N}" aria-hidden="true">${Array.from({length:SEC_N},(_,k)=>`<i class="${k<secIdx?"on":""}" style="transition-delay:${k*90}ms"></i>`).join("")}</span><b>${esc(label)}</b></div>`;
+    return `<div class="mark"><b>${esc(label)}</b><span class="slats" aria-hidden="true"></span></div>`;
+  };
+
+  /* ---------------- heroes ---------------- */
+  const heroCopy = (extra="") => `
+    <div class="hero-copy">
+      <span class="eyebrow">${esc(S.trade)} · ${esc(S.city)} והסביבה</span>
+      <h1>${esc(S.heroName || S.business)}<small>${esc(S.heroTrade || S.trade)}</small></h1>
+      <p class="tag">${esc(S.tagline)}</p>
+      <p class="lede">${esc(S.intro)}</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="${wa}" target="_blank" rel="noopener">${waIcon}${esc(ctaLabel)}</a>
+        <a class="btn btn-ghost" href="tel:${esc(S.phone)}">${phoneIcon}<span class="mono">${esc(S.phone)}</span></a>
+      </div>
+      ${S.rating ? `<a class="rating" href="${esc(S.googleUrl)}" target="_blank" rel="noopener"><span class="score mono">${S.rating.toFixed(1)}</span><span><span class="stars" aria-label="${S.rating} כוכבים">${stars(S.rating)}</span><small>${S.reviews} ביקורות בגוגל</small></span></a>`:""}
+      ${extra}
+    </div>`;
+
+  const PAINTS = S.paints || [["לבן שמנת","#EDE6DA"],["אפור בטון","#B3B0A8"],["ירוק מרווה","#A9B6A0"],["תכלת אבקה","#ACC0CB"],["חול","#D9C4A0"],["אנתרציט","#46494C"]];
+  function heroPaint(){
+    const hp = photos[S.heroPhoto ?? 0];
+    return `<div class="hero hero-paint"><div class="wrap hero-grid">
+      ${heroCopy()}
+      <div class="wall-col">
+        <div class="wallbox">
+        <div class="wall" id="wall"><svg viewBox="0 0 400 320" aria-hidden="true">
+          <defs><clipPath id="rollclip"><rect id="rollrect" x="400" y="0" width="0" height="320"/></clipPath>
+          <pattern id="plaster" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#CFC7BB"/><circle cx="1.5" cy="2" r=".7" fill="#BDB4A6"/><circle cx="4.5" cy="4.6" r=".6" fill="#DAD3C8"/></pattern></defs>
+          <rect id="paint-old" x="0" y="0" width="400" height="320" fill="url(#plaster)"/>
+          <rect id="paint-new" x="0" y="0" width="400" height="320" fill="${PAINTS[0][1]}" clip-path="url(#rollclip)"/>
+          <path class="lt" d="M0 26H400M0 290H400"/>
+          <rect class="ln" x="0" y="278" width="400" height="12" style="fill:rgba(0,0,0,.06)"/>
+          <rect class="ln" x="56" y="110" width="94" height="168"/><rect class="ln" x="64" y="118" width="78" height="152" style="opacity:.5"/>
+          <path class="ln" d="M132 196h-10"/><circle class="ln" cx="134" cy="196" r="2.4"/>
+          <rect class="ln" x="160" y="168" width="12" height="18" rx="2"/>
+          <rect class="ln" x="228" y="70" width="116" height="104"/><path class="ln" d="M286 70V174M228 122H344"/><path class="ln" d="M222 174H350"/>
+          <rect class="ln" x="300" y="246" width="14" height="10" rx="2"/>
+          <path class="lt" d="M56 300H150M56 296V304M150 296V304M228 56H344M228 52V60M344 52V60"/>
+          <text class="tx" x="103" y="314" text-anchor="middle">דלת 90</text><text class="tx" x="286" y="48" text-anchor="middle">חלון 120</text>
+          <g class="roller" id="roller" transform="translate(400 0)">
+            <rect x="-7" y="88" width="14" height="96" rx="6" class="nap"/><rect x="-7" y="88" width="14" height="96" rx="6" style="fill:none;stroke:#2B2824;stroke-width:2"/>
+            <path d="M7 136H18V206L4 220V300"/>
+          </g>
+        </svg></div>
+        ${hp ? `<figure class="snap"><img src="${esc(hp.src)}" alt="${esc(hp.alt||hp.cap||"")}"><figcaption><span>${esc(S.realLabel || "בפועל, אצל לקוח")}</span><span>${esc(S.city||"")}</span></figcaption></figure>`:""}
+        </div>
+        <div class="paints" style="${hp?"margin-top:clamp(40px,9%,70px)":""}" role="group" aria-label="צבע הקיר">
+          <span>צבע הקיר</span>
+          <div class="sw">${PAINTS.map((p,i)=>`<button type="button" id="pw-${i}" data-i="${i}" aria-pressed="${i===0}" aria-label="צבע ${esc(p[0])}" title="${esc(p[0])}"><i style="background:${p[1]}"></i></button>`).join("")}</div>
+          <span class="paint-now" id="paint-now" aria-live="polite">${esc(PAINTS[0][0])}</span>
+        </div>
+      </div>
+    </div></div>`;
+  }
+
+  const GANTT = S.gantt || [
+    {t:"תכנון ובחירת חומרים",s:0,l:1},{t:"פירוק ופינוי",s:1,l:1},{t:"אינסטלציה וחשמל",s:2,l:1.5},
+    {t:"טיח, ריצוף וחיפוי",s:3,l:2},{t:"גבס וצבע",s:5,l:1.5},{t:"גימור, ניקיון ומסירה",s:6.5,l:1.5}];
+  const WEEKS = S.ganttWeeks || 8;
+  function heroSchedule(){
+    const pct = v => (v / WEEKS * 100).toFixed(3) + "%";
+    return `<div class="hero hero-sched"><div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">${esc(S.trade)} · ${esc(S.city)} והסביבה</span>
+          <h1>${esc(S.heroName || S.business)}<small>${esc(S.heroTrade || S.trade)}</small></h1>
+        </div>
+        <div class="side">
+          <p class="tag" style="font:800 clamp(24px,2.6vw,32px)/1.15 var(--f-display);letter-spacing:-.02em">${esc(S.tagline)}</p>
+          <p class="lede" style="color:var(--muted)">${esc(S.intro)}</p>
+          <div class="ctas">
+            <a class="btn btn-main" href="${wa}" target="_blank" rel="noopener">${waIcon}${esc(ctaLabel)}</a>
+            <a class="btn btn-ghost" href="tel:${esc(S.phone)}">${phoneIcon}<span class="mono">${esc(S.phone)}</span></a>
+          </div>
+          ${S.rating ? `<a class="rating" href="${esc(S.googleUrl)}" target="_blank" rel="noopener"><span class="score mono">${S.rating.toFixed(1)}</span><span><span class="stars" aria-label="${S.rating} כוכבים">${stars(S.rating)}</span><small>${S.reviews} ביקורות בגוגל</small></span></a>`:""}
+        </div>
+      </div>
+      <div class="gantt" tabindex="0" role="region" aria-label="לוח זמנים" role="img" aria-label="לוח זמנים לדוגמה לשיפוץ: ${GANTT.map(g=>g.t).join(", ")}, עד מועד הסיום שנקבע">
+        <div class="gantt-in" id="gantt">
+          <div class="g-head"><b>${esc(S.ganttTitle || "לוח זמנים לדוגמה · שיפוץ דירה")}</b><span>${esc(S.ganttSub || "תאריך הסיום נקבע לפני שמתחילים")}</span></div>
+          <div class="g-row g-weeks"><span class="lbl">שלב</span><div class="track" style="--w:${WEEKS}">${Array.from({length:WEEKS},(_,k)=>`<span>שבוע ${k+1}</span>`).join("")}</div><span class="end">סטטוס</span></div>
+          ${GANTT.map((g,i)=>`<div class="g-row"><span class="lbl">${esc(g.t)}</span><div class="track" style="--w:${WEEKS}"><span class="gbar" data-s="${g.s}" data-l="${g.l}" style="right:${pct(g.s)};width:${pct(g.l)}"><i></i></span></div><span class="end mono" id="gs-${i}">ממתין</span></div>`).join("")}
+          <div class="today" id="today" style="right:calc(190px)"></div>
+          <div class="stamp" id="stamp" aria-hidden="true">נמסר בזמן<small>${esc(S.stampNote || "כמו שנקבע מראש")}</small></div>
+        </div>
+      </div>
+      <p class="g-note">${esc(S.ganttNote || "לוח הזמנים כאן הוא דוגמה. בכל פרויקט קובעים יחד שלבים ותאריך סיום משלו.")}</p>
+    </div></div>`;
+  }
+
+  const MATS = S.materials || [["עץ","#8B5E36"],["אלומיניום לבן","#E6E6E0"],["אלומיניום אנתרציט","#3B3F42"]];
+  function heroShade(){
+    return `<div class="hero hero-shade"><div class="wrap hero-grid">
+      ${heroCopy()}
+      <div class="shade-col">
+        <div class="scene" id="scene"><svg viewBox="0 0 400 320" aria-hidden="true">
+          <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop id="sky1" offset="0" stop-color="#CFE0E6"/><stop id="sky2" offset="1" stop-color="#EEF1EA"/></linearGradient>
+          <clipPath id="floorclip"><path d="M14 296H386L336 232H64Z"/></clipPath></defs>
+          <rect width="400" height="320" fill="url(#sky)"/>
+          <circle id="sunglow" class="sunglow" cx="300" cy="60" r="34"/><circle id="sun" class="sun" cx="300" cy="60" r="15"/>
+          <path d="M0 232H400V320H0Z" fill="#C9CFBF"/>
+          <path class="floor" d="M14 296H386L336 232H64Z"/>
+          <g clip-path="url(#floorclip)" id="shadows"></g>
+          <rect class="post" x="92" y="78" width="7" height="156"/><rect class="post" x="301" y="78" width="7" height="156"/>
+          <path class="edge" d="M150 262h100l-8-14h-84Z" style="fill:#F5F1E8"/>
+          <g id="slats"></g>
+          <rect class="beam" x="86" y="73" width="228" height="7"/>
+          <rect class="beam" x="32" y="104" width="336" height="12"/>
+          <rect class="post" x="46" y="114" width="12" height="176"/><rect class="post" x="342" y="114" width="12" height="176"/>
+        </svg><span class="scene-cap" id="scene-cap">שעה 10:00</span></div>
+        <div class="shade-ui">
+          <div class="time-row"><label for="hour">הזיזו את השמש</label><input type="range" id="hour" min="6.5" max="18.5" step="0.25" value="10"><output id="hour-out" for="hour" class="mono">10:00</output></div>
+          <div class="chips" role="group" aria-label="חומר הפרגולה"><span>חומר</span>${MATS.map((m,i)=>`<button type="button" id="mat-${i}" data-i="${i}" aria-pressed="${i===0}"><i style="background:${m[1]}"></i>${esc(m[0])}</button>`).join("")}</div>
+        </div>
+      </div>
+    </div></div>`;
+  }
+
+  /* ---------------- sections ---------------- */
+  const band = () => `<div class="band"><div class="wrap">${(S.stats||[]).map(s=>`<div class="stat"><b class="mono">${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join("")}</div></div>`;
+
+  const film = () => photos.length < 2 ? "" : `
+  <section class="film" id="film" aria-roledescription="מצגת" aria-label="${esc(S.filmTitle || "עבודות")}" style="padding:0">
+    ${photos.map((p,i)=>`<figure class="slide${i===0?" on":""}" aria-hidden="${i===0?"false":"true"}"><img src="${esc(p.src)}" alt="${esc(p.alt||p.cap||"")}" ${i>1?'loading="lazy"':""}></figure>`).join("")}
+    <div class="film-ui"><div class="wrap">
+      <div>${mark(S.filmTitle || "מהשטח")}
+        <p class="film-cap" id="film-cap" aria-live="polite">${esc(photos[0].cap||"")}</p>
+        <div class="film-meta"><span class="mono" id="film-count">01 / ${String(photos.length).padStart(2,"0")}</span><span>${esc(S.filmNote || "צילומים מתוך פרופיל העסק בגוגל")}</span></div>
+      </div>
+      <div class="film-nav"><button type="button" id="film-prev" aria-label="התמונה הקודמת">${arrow("M9 6l6 6-6 6")}</button><button type="button" id="film-next" aria-label="התמונה הבאה">${arrow("M15 6l-6 6 6 6")}</button></div>
+    </div></div>
+  </section>`;
+
+  const services = () => `<section id="services"><div class="wrap">
+    <div class="sec-head rv">${mark(S.servicesEyebrow || "מה עושים")}<h2>${esc(S.servicesTitle || "העבודות")}</h2><p>${esc(S.servicesIntro || "")}</p></div>
+    <div class="svc">${(S.services||[]).map((s,i)=>`<div class="it rv"><span class="chip" style="--c:${PAINTS[i % PAINTS.length][1]}"></span><span class="code">${String(i+1).padStart(2,"0")}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("")}</div>
+  </div></section>`;
+
+  const hl = (t, h) => { let out = esc(t); (h||[]).forEach(w=>{ const e=esc(w); out = out.split(e).join(`<mark>${e}</mark>`); }); return out; };
+  const reviews = () => !(S.quotes||[]).length ? "" : `<section id="reviews"${skin==="paint"?' style="padding-top:0"':""}><div class="wrap">
+    <div class="sec-head rv">${mark(`${S.rating ? S.rating.toFixed(1) : ""} · ${S.reviews || ""} ביקורות בגוגל`)}<h2>${esc(S.reviewsTitle || "מה כתבו הלקוחות")}</h2></div>
+    <div class="quotes">${S.quotes.slice(0,3).map(q=>`<figure class="q rv"><blockquote>${hl(q.t, q.h)}</blockquote><footer><span class="stars" aria-label="5 כוכבים">★★★★★</span><span>${esc(q.n)} · ביקורת בגוגל</span></footer></figure>`).join("")}</div>
+    ${S.googleUrl?`<a class="allrev" href="${esc(S.googleUrl)}" target="_blank" rel="noopener">לכל הביקורות בגוגל ←</a>`:""}
+  </div></section>`;
+
+  const process = () => `<section id="process" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">${mark("איך זה עובד")}<h2>${esc(S.processTitle || "מהודעה ועד מסירה")}</h2></div>
+    <div class="steps">${(S.steps||[]).map((s,i)=>`<div class="step rv" style="--i:${i+1}"><span class="n">${skin==="schedule" ? `שלב ${i+1}` : i+1}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("")}</div>
+  </div></section>`;
+
+  const gallery = () => photos.length >= 2 ? "" : `<section id="gallery" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv">${mark("עבודות")}<h2>${esc(S.galleryTitle || "מהשטח")}</h2>${S.demo?`<p>${esc(S.galleryNote||"כאן ייכנסו תמונות של העבודות שלך. שולחים 5 תמונות מהטלפון ואני מכניסה אותן.")}</p>`:""}</div>
+    <div class="gallery">${(S.galleryPlaceholders||["עבודה גדולה","לפני ואחרי","פרט","עבודה","צוות"]).map((t,i)=>`<figure class="rv"><div class="ph"><div><span class="mono">${String(i+1).padStart(2,"0")}</span>${esc(t)}</div></div></figure>`).join("")}</div>
+  </div></section>`;
+
+  const area = () => `<section id="area" style="padding-top:0"><div class="wrap two">
+    <div class="rv">${mark("אזור שירות")}<h2>${esc(S.areaTitle || "איפה עובדים")}</h2><div class="area">${(S.area||[]).map((a,i)=>`<span class="${i===0?"home":""}">${esc(a)}</span>`).join("")}</div></div>
+    <div class="rv">${mark("זמינות")}<h2>שעות</h2><div class="hours">${(S.hours||[]).map(h=>`<div><span>${esc(h[0])}</span><span>${esc(h[1])}</span></div>`).join("")}</div>${S.address?`<p class="addr">${esc(S.address)}</p>`:""}</div>
+  </div></section>`;
+
+  const final = () => `<section class="final"><div class="wrap rv">
+    <span class="eyebrow">${esc(S.trade)} · ${esc(S.city)}</span>
+    <h2 style="margin-top:14px">${esc(S.finalTitle || "בואו נתחיל")}</h2>
+    <div class="ctas"><a class="btn btn-main" href="${wa}" target="_blank" rel="noopener">${waIcon}${esc(ctaLabel)}</a></div>
+    <span class="phone-big">${esc(S.phone)}</span>
+  </div></section>`;
+
+  const O = S.offer || {};
+  const offer = () => !S.demo ? "" : `<section class="offer" id="offer"><div class="wrap">
+    <div class="sec-head rv">${mark("ההצעה ל" + offerTo + " · לא חלק מהאתר")}<h2>${esc(O.title)}</h2></div>
+    <div class="offer-grid rv">
+      <div>
+        <p class="muted" style="max-width:52ch">${esc(O.lead)}</p>
+        <div class="price"><b class="mono">${esc(O.price)}</b><span>₪ לשנה הראשונה, הכל כלול</span></div>
+        <p class="muted" style="font-size:15px">${esc(O.renewal)}</p>
+        ${O.sellerPhoneIntl ? `<div class="ctas" style="margin-top:26px"><a class="btn btn-main" href="https://wa.me/${esc(O.sellerPhoneIntl)}?text=${encodeURIComponent(O.sellerWaText || ("היי, ראיתי את האתר לדוגמה של "+S.business+". רוצה שיעלה לאוויר"))}" target="_blank" rel="noopener">${waIcon}${esc(O.cta || "אני רוצה את האתר")}</a></div>`:""}
+      </div>
+      <ul class="inc">${(O.includes||[]).map(x=>`<li>${esc(x)}</li>`).join("")}${(O.bonuses||[]).map(x=>`<li class="bonus"><span><b>בונוס:</b> ${esc(x)}</span></li>`).join("")}</ul>
+    </div>
+    <div class="terms">${(O.terms||[]).map(t=>`<div class="rv"><b>${esc(t.t)}</b><p class="muted">${esc(t.d)}</p></div>`).join("")}</div>
+    ${O.switchNote ? `<p class="switch muted rv">${esc(O.switchNote)}</p>`:""}
+  </div></section>`;
+
+  const HERO = {paint:heroPaint, schedule:heroSchedule, shade:heroShade}[skin];
+  const ORDER = {
+    paint:   [band, film, services, reviews, process, gallery, area, final, offer],
+    schedule:[band, reviews, services, process, gallery, area, final, offer],
+    shade:   [film, band, services, reviews, process, gallery, area, final, offer]
+  }[skin];
+
+  document.getElementById("app").innerHTML = `
+  ${S.demo ? `<div class="ribbon"><div class="wrap"><span>אתר לדוגמה שהוכן עבור ${esc(S.business)}${photos.length?" מהתמונות והביקורות בגוגל":" מהביקורות בגוגל"}. עדיין לא פורסם.</span><a href="#offer">ההצעה ל${esc(offerTo)} ←</a></div></div>`:""}
+  <header><div class="wrap">
+    <div class="brand"><strong>${esc(S.business)}</strong><span>${esc(S.trade)} · ${esc(S.city)}</span></div>
+    <a class="hdr-phone" href="tel:${esc(S.phone)}">${phoneIcon}<span class="lbl">טלפון:</span><span class="mono">${esc(S.phone)}</span></a>
+  </div></header>
+  <main>${HERO()}${ORDER.map(f=>f()).join("")}</main>
+  <footer class="site"><div class="wrap"><span>© ${new Date().getFullYear()} ${esc(S.business)}</span><span>${esc(S.city)} · <span class="mono">${esc(S.phone)}</span></span></div></footer>
+  <div class="bar"><a class="btn btn-main" href="${wa}" target="_blank" rel="noopener">${waIcon}וואטסאפ</a><a class="btn btn-ghost" href="tel:${esc(S.phone)}">${phoneIcon}חיוג</a></div>`;
+
+  /* ---------------- behaviour ---------------- */
+  if (!reduce && "IntersectionObserver" in window){
+    const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.remove("pre"); io.unobserve(e.target);} }),{rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll(".rv").forEach(el=>{ if(el.getBoundingClientRect().top > innerHeight){ el.classList.add("pre"); io.observe(el);} });
+  }
+  const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+
+  // paint: roller sweeps the chosen colour over the previous one, right to left
+  if (skin === "paint"){
+    const rect = document.getElementById("rollrect"), roller = document.getElementById("roller");
+    const oldL = document.getElementById("paint-old"), newL = document.getElementById("paint-new");
+    const wall = document.getElementById("wall"), now = document.getElementById("paint-now");
+    const lum = hex => { const n=parseInt(hex.slice(1),16); const c=[n>>16,(n>>8)&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+    let cur = PAINTS[0][1], anim = 0;
+    const roll = (color, ms) => {
+      cancelAnimationFrame(anim);
+      newL.setAttribute("fill", color);
+      wall.style.setProperty("--paint-new", color);
+      wall.style.setProperty("--wall-ink", lum(color) < .18 ? "#EDE8E0" : "#1E1C19");
+      if (reduce){ rect.setAttribute("x",0); rect.setAttribute("width",400); roller.style.display="none"; return; }
+      const t0 = performance.now();
+      const step = t => {
+        const p = Math.min(1,(t-t0)/ms), e = ease(p), x = 400*(1-e);
+        rect.setAttribute("x", x); rect.setAttribute("width", 400-x);
+        roller.setAttribute("transform", `translate(${x} ${Math.sin(p*Math.PI*3)*14})`);
+        roller.style.opacity = p > .96 ? (1-p)*25 : 1;
+        if (p < 1) anim = requestAnimationFrame(step);
+        else { oldL.setAttribute("fill", color); cur = color; }
+      };
+      anim = requestAnimationFrame(step);
+    };
+    document.querySelectorAll(".sw button").forEach(b=>b.addEventListener("click", ()=>{
+      const p = PAINTS[+b.dataset.i];
+      document.querySelectorAll(".sw button").forEach(x=>x.setAttribute("aria-pressed", x===b ? "true":"false"));
+      now.textContent = p[0];
+      if (p[1] !== cur) roll(p[1], 1500);
+    }));
+    setTimeout(()=>roll(PAINTS[0][1], 2600), 400);
+  }
+
+  // schedule: "today" line walks the plan; bars fill; stamp lands at the finish date
+  if (skin === "schedule"){
+    const G = document.getElementById("gantt"), today = document.getElementById("today"), stamp = document.getElementById("stamp");
+    const bars = [...G.querySelectorAll(".gbar")], status = GANTT.map((_,i)=>document.getElementById("gs-"+i));
+    const render = w => {
+      const tr = G.querySelector(".g-row:not(.g-weeks) .track");
+      const tw = tr.getBoundingClientRect().width, off = tr.getBoundingClientRect().right - G.getBoundingClientRect().right;
+      today.style.right = (-off + tw * Math.min(w, WEEKS) / WEEKS) + "px";
+      bars.forEach((b,i)=>{ const s=+b.dataset.s, l=+b.dataset.l, p=Math.max(0,Math.min(1,(w-s)/l));
+        b.style.setProperty("--p", p);
+        status[i].textContent = p>=1 ? "✓ הושלם" : p>0 ? "בעבודה" : "ממתין";
+        status[i].classList.toggle("done", p>=1); });
+      stamp.classList.toggle("on", w >= WEEKS);
+    };
+    if (reduce){ render(WEEKS); }
+    else {
+      let t0 = null; const RUN = 9000, HOLD = 3800;
+      const loop = t => { if (t0 === null) t0 = t;
+        const e = (t - t0) % (RUN + HOLD);
+        render(e < RUN ? WEEKS * (e / RUN) : WEEKS);
+        requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+  }
+
+  // shade: sun moves along an arc; slat shadows fall on the deck opposite it
+  if (skin === "shade"){
+    const N = 17, slats = document.getElementById("slats"), shadows = document.getElementById("shadows");
+    const sun = document.getElementById("sun"), glow = document.getElementById("sunglow");
+    const range = document.getElementById("hour"), out = document.getElementById("hour-out"), cap = document.getElementById("scene-cap");
+    const sky1 = document.getElementById("sky1"), sky2 = document.getElementById("sky2"), scene = document.getElementById("scene");
+    // roof plane: front edge y=110 (x 40..360), back edge y=78 (x 90..310)
+    let s = ""; for (let k=0;k<N;k++){ const f=40+k*(320/(N-1)), b=90+k*(220/(N-1)); s += `<path class="slat" d="M${f.toFixed(1)} 108L${b.toFixed(1)} 79"/>`; }
+    slats.innerHTML = s;
+    const mix = (a,b,t) => { const pa=a.match(/\w\w/g).map(h=>parseInt(h,16)), pb=b.match(/\w\w/g).map(h=>parseInt(h,16)); return "#"+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,"0")).join(""); };
+    const fmt = h => `${String(Math.floor(h)).padStart(2,"0")}:${String(Math.round((h%1)*60)).padStart(2,"0")}`;
+    const draw = h => {
+      const t = (h - 6.5) / 12;                      // 0 = sunrise (east, right), 1 = sunset (west, left)
+      const sx = 370 - t*340, sy = 168 - Math.sin(Math.PI*t)*138;
+      sun.setAttribute("cx", sx); sun.setAttribute("cy", sy); glow.setAttribute("cx", sx); glow.setAttribute("cy", sy);
+      const low = 1 - Math.sin(Math.PI*t);            // 1 at the horizon, 0 at noon
+      sky1.setAttribute("stop-color", mix("cfe0e6","f2c7a0", low*.8)); sky2.setAttribute("stop-color", mix("eef1ea","f6e3cc", low*.7));
+      const dx = (t - .5) * -210, len = 1 + low*.35;  // shadow falls away from the sun, longer when the sun is low
+      let p = "";
+      for (let k=0;k<N;k++){
+        const f = 40+k*(320/(N-1)), b = 90+k*(220/(N-1));
+        const fx = f + dx*len, bx = b + dx*.78*len;
+        p += `<path class="shadow" d="M${fx.toFixed(1)} 282L${bx.toFixed(1)} 238"/>`;
+      }
+      shadows.innerHTML = p;
+      out.textContent = fmt(h); cap.textContent = `שעה ${fmt(h)}`;
+    };
+    let auto = !reduce, t0 = performance.now();
+    const loop = t => { if (!auto) return; const h = 12.5 + Math.sin((t - t0)/5200 - Math.PI/2*1.15) * 5.6; range.value = h; draw(+range.value); requestAnimationFrame(loop); };
+    draw(+range.value);
+    if (auto) requestAnimationFrame(loop);
+    range.addEventListener("input", ()=>{ auto = false; draw(+range.value); });
+    document.querySelectorAll(".chips button").forEach(b=>b.addEventListener("click", ()=>{
+      document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed", x===b ? "true":"false"));
+      scene.style.setProperty("--slat-c", MATS[+b.dataset.i][1]);
+    }));
+  }
+
+  // film
+  const F = document.getElementById("film");
+  if (F){
+    const slides=[...F.querySelectorAll(".slide")], cap=document.getElementById("film-cap"), cnt=document.getElementById("film-count"), n=slides.length;
+    let i=0, timer=null;
+    const go = k => { i=(k+n)%n;
+      slides.forEach((s,j)=>{ s.classList.toggle("on", j===i); s.setAttribute("aria-hidden", j===i?"false":"true"); });
+      const img = slides[i].querySelector("img"); img.style.animation="none"; void img.offsetWidth; img.style.animation="";
+      cap.textContent = photos[i].cap || ""; cnt.textContent = `${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}`; };
+    const play = () => { clearInterval(timer); if (!reduce) timer = setInterval(()=>go(i+1), 6500); };
+    document.getElementById("film-next").addEventListener("click", ()=>{ go(i+1); play(); });
+    document.getElementById("film-prev").addEventListener("click", ()=>{ go(i-1); play(); });
+    F.addEventListener("pointerenter", e=>{ if(e.pointerType==="mouse") clearInterval(timer); });
+    F.addEventListener("pointerleave", play);
+    let sx=null;
+    F.addEventListener("touchstart", e=>{ sx=e.touches[0].clientX; }, {passive:true});
+    F.addEventListener("touchend", e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){ go(i + (dx>0?1:-1)); play(); } sx=null; });
+    play();
+  }
+})();
+</script>
+
+
+<script>window.T3D={"kind": "refinish", "accent": "#F2B35B", "accent2": "#FFE2B0", "bg1": "#0B0C0F", "bg2": "#262A31", "ink": "#FFF8EE", "fabric": "#2B3A55", "swatches": ["#2B3A55", "#7B8458", "#EDE6DA", "#8D9097", "#3E4145"], "title": "קיבלתי מטבח חדש.", "text": "ככה כתבה לקוחה אחרי ששפיק חידש לה את דלתות המטבח. בחרו גוון:", "hint": "גררו כדי לסובב · בחרו גוון", "eyebrow": "אומנות הצבע · מגדל העמק"};</script>
+<script>/* Trade 3D band: one three.js scene per trade, injected right after the hero.
+   Config: window.T3D = {kind, accent, accent2, bg1, bg2, ink, eyebrow, title, text, hint}
+   kinds: bulb | breakers | lock | washer | gears | solar | roller | roof | car-paint | car-scan | sofa | sofa-clean | ac | speaker | glass | groom | refinish */
+(function(){
+  var C = window.T3D; if (!C) return;
+  var main = document.querySelector('main'); if (!main || !main.firstElementChild) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var small = innerWidth < 768;
+  var css = document.createElement('style');
+  css.textContent =
+  '.t3d{position:relative;padding:0!important;margin:0;isolation:isolate}' +
+  '.t3d-in{position:relative;height:clamp(440px,74vh,680px);overflow:hidden;background:radial-gradient(120% 90% at 30% 35%,' + C.bg2 + ',' + C.bg1 + ' 70%)}' +
+  '.t3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}' +
+  '.t3d canvas:active{cursor:grabbing}' +
+  '.t3d-in::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 60% at 50% 120%,rgba(0,0,0,.35),transparent 60%)}' +
+  '.t3d-cap{position:absolute;z-index:2;inset-inline-start:max(16px,4vw);bottom:clamp(18px,5vh,44px);max-width:min(440px,calc(100% - 32px));padding:20px 22px;border-radius:18px;color:' + C.ink + ';background:color-mix(in srgb,' + C.bg1 + ' 58%,transparent);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid color-mix(in srgb,' + C.ink + ' 14%,transparent);display:grid;gap:8px}' +
+  '.t3d-eye{font-size:13px;letter-spacing:.14em;opacity:.75}' +
+  '.t3d-cap h2{margin:0;font-size:clamp(28px,3.6vw,44px);line-height:1.02;text-wrap:balance}' +
+  '.t3d-cap p{margin:0;font-size:16px;line-height:1.55;opacity:.85}' +
+  '.t3d-hint{display:inline-flex;align-items:center;gap:8px;font-size:13px;opacity:.65;margin-top:2px}' +
+  '.t3d-hint i{width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;position:relative}' +
+  '.t3d-hint i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:currentColor;animation:t3dp 1.8s ease-in-out infinite}' +
+  '@keyframes t3dp{50%{transform:translateX(-4px)}}' +
+  '.t3d-ui{position:absolute;z-index:2;inset-inline-end:max(16px,4vw);top:clamp(24px,5vh,40px);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}' +
+  '.t3d-ui button{width:44px;height:44px;border-radius:50%;border:2px solid color-mix(in srgb,' + C.ink + ' 30%,transparent);cursor:pointer;padding:0;box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),0 6px 16px -6px rgba(0,0,0,.5);transition:transform .25s}' +
+  '.t3d-ui button[aria-pressed="true"]{border-color:' + C.ink + ';transform:scale(1.12)}' +
+  '.t3d-fallback{position:absolute;inset:0;display:grid;place-items:center;opacity:.5;color:' + C.ink + '}' +
+  '@media (max-width:640px){.t3d-in{height:560px}.t3d-cap{bottom:14px;padding:16px}.t3d-cap p{font-size:15px}}' +
+  '@media (prefers-reduced-motion:reduce){.t3d-hint i::after{animation:none}}';
+  document.head.appendChild(css);
+  var sec = document.createElement('section');
+  sec.className = 't3d'; sec.setAttribute('aria-label', C.title);
+  sec.innerHTML = '<div class="t3d-in"><canvas aria-hidden="true"></canvas>' + (C.swatches ? '<div class="t3d-ui" role="group" aria-label="צבע"></div>' : '') +
+    '<div class="t3d-cap"><span class="t3d-eye">' + C.eyebrow + '</span><h2>' + C.title + '</h2><p>' + C.text + '</p><span class="t3d-hint"><i></i>' + (C.hint || 'גררו כדי לסובב') + '</span></div></div>';
+  main.firstElementChild.after(sec);
+  var canvas = sec.querySelector('canvas');
+
+  function go(){
+    var T = window.THREE;
+    var R = new T.WebGLRenderer({canvas: canvas, antialias: !small, alpha: true, powerPreference: 'high-performance'});
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
+    R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .86;
+    var S = new T.Scene();
+    var cam = new T.PerspectiveCamera(34, 1, .1, 100);
+    var col = function(c){ return new T.Color(c); };
+    var A = col(C.accent), A2 = col(C.accent2 || C.accent);
+
+    // soft studio environment for reflections
+    var env = new T.Scene();
+    var eg = new T.SphereGeometry(20, 32, 16);
+    var ec = [], top = col('#ffffff'), bot = col(C.bg1);
+    for (var i = 0; i < eg.attributes.position.count; i++){ var y = eg.attributes.position.getY(i)/20; var c = bot.clone().lerp(top, (y+1)/2*.6); ec.push(c.r, c.g, c.b); }
+    eg.setAttribute('color', new T.Float32BufferAttribute(ec, 3));
+    env.add(new T.Mesh(eg, new T.MeshBasicMaterial({vertexColors: true, side: T.BackSide})));
+    [[-6,6,4,8,3],[7,3,-3,4,6],[0,9,-6,10,2]].forEach(function(p){ var m = new T.Mesh(new T.PlaneGeometry(p[3], p[4]), new T.MeshBasicMaterial({color: 0xcccccc, side: T.DoubleSide})); m.position.set(p[0],p[1],p[2]); m.lookAt(0,0,0); env.add(m); });
+    var am = new T.Mesh(new T.PlaneGeometry(5,5), new T.MeshBasicMaterial({color: A, side: T.DoubleSide})); am.position.set(-8,1,-4); am.lookAt(0,0,0); env.add(am);
+    var pm = new T.PMREMGenerator(R); S.environment = pm.fromScene(env, .04).texture;
+
+    S.add(new T.HemisphereLight(0xffffff, col(C.bg1), .55));
+    var key = new T.DirectionalLight(0xffffff, 1.6); key.position.set(4, 6, 5); S.add(key);
+    var rim = new T.PointLight(A, 2.2, 18); rim.position.set(-4, 2.5, -3); S.add(rim);
+
+    // contact shadow
+    var sc = document.createElement('canvas'); sc.width = sc.height = 128; var sx = sc.getContext('2d');
+    var gr = sx.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(0,0,0,.55)'); gr.addColorStop(1,'rgba(0,0,0,0)'); sx.fillStyle = gr; sx.fillRect(0,0,128,128);
+    var shadow = new T.Mesh(new T.PlaneGeometry(6, 6), new T.MeshBasicMaterial({map: new T.CanvasTexture(sc), transparent: true, depthWrite: false}));
+    shadow.rotation.x = -Math.PI/2; shadow.position.y = -1.5; S.add(shadow);
+
+    var G = new T.Group(); S.add(G);
+    var M = {
+      metal: function(c, r){ return new T.MeshStandardMaterial({color: c, metalness: 1, roughness: r == null ? .25 : r}); },
+      paint: function(c){ return new T.MeshPhysicalMaterial({color: c, metalness: .3, roughness: .3, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .9}); },
+      matte: function(c, r){ return new T.MeshStandardMaterial({color: c, metalness: 0, roughness: r == null ? .6 : r}); },
+      glow: function(c, k){ return new T.MeshStandardMaterial({color: c, emissive: c, emissiveIntensity: k || 2, roughness: .4}); },
+      glass: function(o){ return new T.MeshPhysicalMaterial({color: 0xffffff, metalness: 0, roughness: .04, transmission: .92, transparent: true, opacity: o || .35, ior: 1.4, thickness: .2}); }
+    };
+    var glowTex = (function(){ var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d'); var g = x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.25,'rgba(255,255,255,.55)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0,0,128,128); return new T.CanvasTexture(c); })();
+    var glowSprite = function(c, s){ var sp = new T.Sprite(new T.SpriteMaterial({map: glowTex, color: c, transparent: true, blending: T.AdditiveBlending, depthWrite: false})); sp.scale.set(s, s, 1); return sp; };
+    var rb = function(w, h, d, r){ var s = new T.Shape(), x = -w/2, y = -h/2; s.moveTo(x+r, y); s.lineTo(x+w-r, y); s.quadraticCurveTo(x+w, y, x+w, y+r); s.lineTo(x+w, y+h-r); s.quadraticCurveTo(x+w, y+h, x+w-r, y+h); s.lineTo(x+r, y+h); s.quadraticCurveTo(x, y+h, x, y+h-r); s.lineTo(x, y+r); s.quadraticCurveTo(x, y, x+r, y);
+      var g = new T.ExtrudeGeometry(s, {depth: d - r*.6, bevelEnabled: true, bevelThickness: r*.3, bevelSize: r*.3, bevelSegments: 4, curveSegments: 8}); g.center(); return g; };
+    var bodyMat; var tick = []; // per-frame updaters (t, dt)
+    var camPos = [0, 1.2, 9], look = [0, 0, 0], spin = .18;
+
+    var K = {
+      bulb: function(){
+        var bulb = new T.Group(); G.add(bulb);
+        var pts = []; for (var i = 0; i <= 24; i++){ var a = i/24*Math.PI; pts.push(new T.Vector2(Math.sin(a)*1.25*(i>14?1-(i-14)/30:1), -Math.cos(a)*1.25)); }
+        pts.push(new T.Vector2(.55, 1.55), new T.Vector2(.55, 1.9));
+        var glass = new T.Mesh(new T.LatheGeometry(pts, 64), new T.MeshPhysicalMaterial({color: 0xffffff, metalness: 0, roughness: .02, transparent: true, opacity: .1, clearcoat: 1, envMapIntensity: 2.5, depthWrite: false})); bulb.add(glass); var halo1 = glowSprite(A, 3.4), halo2 = glowSprite(A2, 6.5); halo2.material.opacity = .25; bulb.add(halo1, halo2);
+        for (var k = 0; k < 6; k++){ var r = new T.Mesh(new T.TorusGeometry(.56, .07, 12, 48), M.metal('#c9c3b5', .3)); r.rotation.x = Math.PI/2; r.position.y = 1.98 + k*.15; bulb.add(r); }
+        var cap = new T.Mesh(new T.CylinderGeometry(.5, .28, .35, 32), M.metal('#2b2b2b', .5)); cap.position.y = 2.9; bulb.add(cap);
+        var coil = []; for (var j = 0; j <= 160; j++){ var u = j/160, ang = u*Math.PI*14; coil.push(new T.Vector3(-.55 + u*1.1, .05 + Math.sin(ang)*.09, Math.cos(ang)*.09)); }
+        var fil = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(coil), 300, .022, 8), new T.MeshBasicMaterial({color: A})); fil.material.emissiveIntensity = 0; bulb.add(fil);
+        [[-.55,.05],[.55,.05]].forEach(function(p){ var w = new T.Mesh(new T.CylinderGeometry(.018,.018,1.9,8), M.metal('#d0d0d0')); w.position.set(p[0]*.6, 1.0, 0); w.rotation.z = p[0] > 0 ? -.28 : .28; bulb.add(w); });
+        var inner = new T.PointLight(A, 3, 8); inner.position.y = .1; bulb.add(inner);
+        bulb.position.y = -.5; bulb.rotation.z = Math.PI; bulb.position.y = .9;
+        // sparks
+        var N = small ? 160 : 320, geo = new T.BufferGeometry(), P = new Float32Array(N*3), seed = [];
+        for (var n = 0; n < N; n++){ seed.push([Math.random()*Math.PI*2, 1.7 + Math.random()*1.8, (Math.random()-.5)*3.2, .2 + Math.random()*.8]); }
+        geo.setAttribute('position', new T.BufferAttribute(P, 3));
+        var sp = new T.Points(geo, new T.PointsMaterial({color: A2, size: .045, transparent: true, opacity: .9, blending: T.AdditiveBlending, depthWrite: false})); S.add(sp);
+        tick.push(function(t){ var f = .75 + .25*Math.sin(t*3.1) + .08*Math.sin(t*17); fil.material.emissiveIntensity = 2.4*f; inner.intensity = 3*f; halo1.material.opacity = .55 + .35*f; halo1.scale.setScalar(3 + .5*f);
+          for (var n = 0; n < N; n++){ var s = seed[n], a = s[0] + t*s[3]*.6; P[n*3] = Math.cos(a)*s[1]; P[n*3+1] = s[2] + Math.sin(t*s[3] + n)*.15; P[n*3+2] = Math.sin(a)*s[1]; } geo.attributes.position.needsUpdate = true; });
+        camPos = [0, .6, 9.5]; shadow.position.y = -1.9;
+      },
+      breakers: function(){
+        var panel = new T.Mesh(rb(6.2, 3.6, .4, .18), M.matte('#e9ecef', .45)); panel.position.z = -.35; G.add(panel);
+        var rail = new T.Mesh(new T.BoxGeometry(5.8, .32, .12), M.metal('#9aa3ad', .35)); rail.position.z = -.05; G.add(rail);
+        var tog = [], leds = [];
+        for (var i = 0; i < 8; i++){
+          var x = -2.6 + i*.74, w = i === 0 ? .9 : .62;
+          var b = new T.Mesh(rb(w, 1.9, .9, .06), M.matte(i === 0 ? '#1f2937' : '#f8f9fa', .35)); b.position.set(i === 0 ? x - .08 : x, 0, .3); G.add(b);
+          var t2 = new T.Mesh(rb(.26, .42, .3, .05), M.matte(i === 0 ? '#e63946' : '#2b2f36', .4)); t2.position.set(b.position.x, 0, .85); G.add(t2); tog.push(t2);
+          var l = new T.Mesh(new T.SphereGeometry(.06, 16, 16), M.glow(A, 0)); l.position.set(b.position.x, .72, .76); G.add(l); leds.push(l);
+          var lab = new T.Mesh(new T.BoxGeometry(w*.7, .12, .01), M.matte('#c3c8ce')); lab.position.set(b.position.x, -.72, .76); G.add(lab);
+        }
+        tick.push(function(t){ var cyc = (t % 9)/9;
+          tog.forEach(function(m, i){ var on = cyc > .08 + i*.075 && cyc < .9; var target = on ? .2 : -.2; m.position.y += (target - m.position.y)*.18; m.rotation.x += ((on ? -.35 : .35) - m.rotation.x)*.18; leds[i].material.emissiveIntensity += ((on ? 2.6 : 0) - leds[i].material.emissiveIntensity)*.15; }); });
+        camPos = [0, .8, 8.2]; spin = .1; G.rotation.y = -.35;
+      },
+      lock: function(){
+        var prof = new T.Shape(); prof.absarc(0, .55, .78, Math.PI*1.18, Math.PI*-.18, false); prof.lineTo(.42, -.9); prof.quadraticCurveTo(.42, -1.25, .1, -1.25); prof.lineTo(-.1, -1.25); prof.quadraticCurveTo(-.42, -1.25, -.42, -.9); prof.closePath();
+        var hole = new T.Path(); hole.absarc(0, .55, .5, 0, Math.PI*2, true); prof.holes.push(hole);
+        var body = new T.Mesh(new T.ExtrudeGeometry(prof, {depth: 2.6, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 3, curveSegments: 48}), M.metal('#d4a94f', .28)); body.geometry.center(); body.rotation.y = Math.PI/2; G.add(body);
+        var plug = new T.Mesh(new T.CylinderGeometry(.48, .48, 2.62, 48), M.metal('#c8c2b0', .22)); plug.rotation.z = Math.PI/2; plug.position.y = .55 - .15; G.add(plug);
+        var ks = new T.Shape(); ks.moveTo(0, 0); var teeth = [.0,.16,.06,.2,.02,.14,.08,.18,0]; for (var i = 0; i < teeth.length; i++){ ks.lineTo(.3 + i*.26, .28 + teeth[i]); ks.lineTo(.43 + i*.26, .28 + teeth[(i+1)%teeth.length]*.5); } ks.lineTo(2.6, .12); ks.lineTo(2.6, 0); ks.lineTo(0, 0);
+        var blade = new T.Mesh(new T.ExtrudeGeometry(ks, {depth: .07, bevelEnabled: true, bevelThickness: .015, bevelSize: .015, bevelSegments: 2}), M.metal('#e6e2d6', .18));
+        var bow = new T.Mesh(new T.TorusGeometry(.42, .16, 24, 64), M.metal('#e6e2d6', .18)); bow.position.set(-.45, .14, .035);
+        var head = new T.Mesh(rb(.5, .55, .2, .05), M.metal('#e6e2d6', .2)); head.position.set(-.05, .14, .035);
+        var key = new T.Group(); key.add(blade, bow, head);
+        var keyPivot = new T.Group(); keyPivot.position.set(1.32, .4, 0); keyPivot.add(key); key.position.set(0, -.14, -.035); key.rotation.y = Math.PI; G.add(keyPivot);
+        var ring = new T.Mesh(new T.TorusGeometry(1.15, .012, 8, 120), M.glow(A, 2.2)); ring.rotation.y = Math.PI/2; ring.position.set(1.36, .4, 0); G.add(ring);
+        tick.push(function(t){ var c = (t % 6)/6; var ins = c < .3 ? 1 - c/.3 : c < .8 ? 0 : (c - .8)/.2; key.position.x = ins*2.2 - .0; var rot = c > .38 && c < .72 ? Math.min(1, (c-.38)/.12) * (c > .6 ? Math.max(0, 1-(c-.6)/.12) : 1) : 0; keyPivot.rotation.x = -rot*Math.PI/2; plug.rotation.x = -rot*Math.PI/2; ring.material.emissiveIntensity = 1 + rot*3; ring.scale.setScalar(1 + rot*.08); });
+        G.rotation.y = -.75; camPos = [0, 1.0, 7.4]; spin = .12; G.position.x = -.3;
+      },
+      washer: function(){
+        var bs = new T.Shape(); (function(w,h,r){ var x=-w/2,y=-h/2; bs.moveTo(x+r,y); bs.lineTo(x+w-r,y); bs.quadraticCurveTo(x+w,y,x+w,y+r); bs.lineTo(x+w,y+h-r); bs.quadraticCurveTo(x+w,y+h,x+w-r,y+h); bs.lineTo(x+r,y+h); bs.quadraticCurveTo(x,y+h,x,y+h-r); bs.lineTo(x,y+r); bs.quadraticCurveTo(x,y,x+r,y); })(3, 3.6, .3);
+        var bh = new T.Path(); bh.absarc(0, -.25, .95, 0, Math.PI*2, true); bs.holes.push(bh);
+        var body = new T.Mesh(new T.ExtrudeGeometry(bs, {depth: 2.4, bevelEnabled: true, bevelThickness: .08, bevelSize: .08, bevelSegments: 4, curveSegments: 48}), M.matte('#f4f6f8', .3)); body.position.z = -1.2; G.add(body);
+        var back = new T.Mesh(new T.CircleGeometry(.96, 48), M.matte('#1b1f24', .8)); back.position.set(0, -.25, -.2); G.add(back);
+        var panel = new T.Mesh(new T.BoxGeometry(2.7, .55, .05), M.matte('#dfe3e8', .4)); panel.position.set(0, 1.42, 1.31); G.add(panel);
+        var disp = new T.Mesh(new T.BoxGeometry(.8, .26, .02), M.glow(A, 1.6)); disp.position.set(-.3, 1.42, 1.35); G.add(disp);
+        var knob = new T.Mesh(new T.CylinderGeometry(.17, .17, .14, 32), M.metal('#b9c0c8', .25)); knob.rotation.x = Math.PI/2; knob.position.set(.85, 1.42, 1.38); G.add(knob);
+        var ring = new T.Mesh(new T.TorusGeometry(1.0, .12, 24, 96), M.metal('#cfd5dc', .18)); ring.position.set(0, -.25, 1.33); G.add(ring);
+        var gl = new T.Mesh(new T.CircleGeometry(.95, 64), new T.MeshPhysicalMaterial({color: 0xbfe9ff, roughness: .02, transparent: true, opacity: .14, clearcoat: 1, envMapIntensity: 3})); gl.position.set(0, -.25, 1.36); G.add(gl);
+        var drum = new T.Group(); drum.position.set(0, -.25, .55); G.add(drum); var dlight = new T.PointLight(A, 1.6, 4); dlight.position.set(0, -.25, .9); G.add(dlight);
+        var dm = new T.Mesh(new T.CylinderGeometry(.92, .92, 1.1, 48, 1, true), M.metal('#7b8590', .35)); dm.material.side = T.DoubleSide; dm.rotation.x = Math.PI/2; drum.add(dm);
+        for (var i = 0; i < 3; i++){ var lf = new T.Mesh(new T.BoxGeometry(.12, .25, 1), M.metal('#9aa3ad', .3)); var a = i/3*Math.PI*2; lf.position.set(Math.cos(a)*.82, Math.sin(a)*.82, 0); lf.rotation.z = a + Math.PI/2; drum.add(lf); }
+        var cloth = []; ['#4c7cf3', '#f25c54', A.getStyle(), '#ffd166', '#06d6a0'].forEach(function(c, k){ var m = new T.Mesh(new T.IcosahedronGeometry(.26 + (k%2)*.06, 2), M.matte(c, .8)); drum.add(m); cloth.push(m); });
+        var water = new T.Mesh(new T.CircleGeometry(.9, 48, Math.PI*1.1, Math.PI*.8), new T.MeshStandardMaterial({color: A2, transparent: true, opacity: .35, roughness: .1})); water.position.set(0, -.25, 1.2); G.add(water);
+        tick.push(function(t, dt){ drum.rotation.z -= dt*3.2; cloth.forEach(function(m, k){ var a = -t*2.2 + k*1.25, r = .45 + .2*Math.sin(t*1.7 + k); m.position.set(Math.cos(a)*r, Math.sin(a)*r - .1, (k-2)*.15); m.rotation.set(t + k, t*1.3, 0); }); water.rotation.z = Math.sin(t*2)*.12; disp.material.emissiveIntensity = 1.4 + .4*Math.sin(t*4); knob.rotation.y = t*.5; });
+        G.rotation.y = -.45; camPos = [0, .6, 9.2]; spin = .1;
+      },
+      gears: function(){
+        var gear = function(R, n, th, c){ var s = new T.Shape(); for (var i = 0; i < n*2; i++){ var a0 = i/(n*2)*Math.PI*2, a1 = (i+1)/(n*2)*Math.PI*2, r = i%2 ? R : R + .22; if (i === 0) s.moveTo(Math.cos(a0)*r, Math.sin(a0)*r); s.lineTo(Math.cos(a0+.02)*r, Math.sin(a0+.02)*r); s.lineTo(Math.cos(a1-.02)*r, Math.sin(a1-.02)*r); }
+          var h = new T.Path(); h.absarc(0, 0, R*.32, 0, Math.PI*2, true); s.holes.push(h);
+          for (var k = 0; k < 5 && R > .8; k++){ var hp = new T.Path(), a = k/5*Math.PI*2; hp.absarc(Math.cos(a)*R*.62, Math.sin(a)*R*.62, R*.16, 0, Math.PI*2, true); s.holes.push(hp); }
+          var g = new T.ExtrudeGeometry(s, {depth: th, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 2, curveSegments: 24}); g.center(); return new T.Mesh(g, M.metal(c, .3)); };
+        var g1 = gear(1.3, 22, .32, '#c9ced6'), g2 = gear(.78, 13, .32, A.getStyle()), g3 = gear(.55, 9, .32, '#d6b46a');
+        g1.position.set(-.6, .1, 0); g2.position.set(1.52, .62, 0); g3.position.set(.55, -1.55, .2); G.add(g1, g2, g3);
+        g2.material = M.paint(A);
+        var motor = new T.Mesh(new T.CylinderGeometry(.55, .55, 1.4, 48), M.metal('#3a4048', .4)); motor.rotation.x = Math.PI/2; motor.position.set(-.6, .1, -1.0); G.add(motor);
+        var coil = new T.Mesh(new T.TorusGeometry(.58, .07, 12, 64), M.metal('#b87333', .3)); coil.position.set(-.6, .1, -.6); G.add(coil);
+        var shaft = new T.Mesh(new T.CylinderGeometry(.12, .12, 2.2, 24), M.metal('#e0e4ea', .15)); shaft.rotation.x = Math.PI/2; shaft.position.set(-.6, .1, -.2); G.add(shaft);
+        var parts = []; [[2.3,-.9,.6,'#f4f6f8'],[-2.4,-1.0,.4,'#9aa3ad'],[-2.1,1.4,-.3,A.getStyle()]].forEach(function(p){ var m = new T.Group(); var hd = new T.Mesh(new T.CylinderGeometry(.26, .26, .16, 6), M.metal(p[3], .28)); var sh = new T.Mesh(new T.CylinderGeometry(.1, .1, .9, 20), M.metal('#d5dae0', .2)); sh.position.y = -.5; m.add(hd, sh); for (var q = 0; q < 7; q++){ var th = new T.Mesh(new T.TorusGeometry(.105, .025, 6, 20), M.metal('#d5dae0', .2)); th.rotation.x = Math.PI/2; th.position.y = -.3 - q*.09; m.add(th); } m.position.set(p[0], p[1], p[2]); G.add(m); parts.push(m); });
+        tick.push(function(t, dt){ g1.rotation.z -= dt*.6; g2.rotation.z += dt*.6*22/13; g3.rotation.z += dt*.6*22/9; parts.forEach(function(m, k){ m.rotation.x += dt*(.5 + k*.2); m.rotation.y += dt*.4; m.position.y += Math.sin(t*1.2 + k*2)*.002; }); });
+        G.rotation.set(-.15, -.45, 0); camPos = [0, .5, 8.6]; spin = .08;
+      },
+      solar: function(){
+        var roof = new T.Mesh(new T.BoxGeometry(6, .2, 3.6), M.matte('#a2503a', .7)); roof.rotation.x = .38; roof.position.y = -1.1; G.add(roof);
+        for (var r = 0; r < 9; r++){ var tile = new T.Mesh(new T.BoxGeometry(6, .06, .1), M.matte('#8b3f2c', .7)); tile.position.set(0, -1.1 + Math.sin(.38)*(-1.6 + r*.4) + .12, Math.cos(.38)*(-1.6 + r*.4)); tile.rotation.x = .38; G.add(tile); }
+        var tc = document.createElement('canvas'); tc.width = 256; tc.height = 128; var x2 = tc.getContext('2d'); x2.fillStyle = '#0d1b2a'; x2.fillRect(0,0,256,128); x2.strokeStyle = '#3d6a94'; x2.lineWidth = 2; for (var i = 1; i < 16; i++){ x2.beginPath(); x2.moveTo(i*16,0); x2.lineTo(i*16,128); x2.stroke(); } x2.strokeStyle = '#7fb0d8'; x2.lineWidth = 3; x2.beginPath(); x2.moveTo(0,8); x2.lineTo(256,8); x2.moveTo(0,120); x2.lineTo(256,120); x2.stroke();
+        var tex = new T.CanvasTexture(tc); tex.encoding = T.sRGBEncoding;
+        var panel = new T.Mesh(new T.BoxGeometry(3.2, .08, 1.9), [M.metal('#c0c6cc'), M.metal('#c0c6cc'), new T.MeshPhysicalMaterial({map: tex, metalness: .3, roughness: .15, clearcoat: 1}), M.metal('#c0c6cc'), M.metal('#c0c6cc'), M.metal('#c0c6cc')]);
+        panel.rotation.x = .75; panel.position.set(-.4, -.1, .25); G.add(panel);
+        var frame = new T.Mesh(new T.BoxGeometry(3.3, .14, 2.0), M.metal('#d9dee3', .3)); frame.rotation.x = .75; frame.position.set(-.4, -.16, .27); G.add(frame);
+        var tank = new T.Mesh(new T.CylinderGeometry(.55, .55, 3.0, 48), M.paint('#f1f3f5')); tank.rotation.z = Math.PI/2; tank.position.set(-.4, .75, -.85); G.add(tank);
+        [-1.5, 1.5].forEach(function(s){ var cp = new T.Mesh(new T.SphereGeometry(.55, 32, 16, 0, Math.PI*2, 0, Math.PI/2), M.paint('#e9ecef')); cp.rotation.z = s > 0 ? -Math.PI/2 : Math.PI/2; cp.scale.y = .35; cp.position.set(-.4 + s, .75, -.85); G.add(cp); });
+        var legs = [[-1.6,-.2],[.8,-.2]]; legs.forEach(function(l){ var m = new T.Mesh(new T.BoxGeometry(.08, 1.4, .08), M.metal('#b0b7bf')); m.position.set(l[0], -.05, -.85); G.add(m); });
+        var path = new T.CatmullRomCurve3([new T.Vector3(1.25, -.7, .9), new T.Vector3(1.6, -.2, .2), new T.Vector3(1.4, .5, -.6), new T.Vector3(.9, .75, -.85)]);
+        G.add(new T.Mesh(new T.TubeGeometry(path, 64, .06, 10), M.metal('#b87333', .25)));
+        var drops = []; for (var d = 0; d < 6; d++){ var m = new T.Mesh(new T.SphereGeometry(.07, 12, 12), M.glow(A, 2.4)); G.add(m); drops.push(m); }
+        var sun = new T.Mesh(new T.SphereGeometry(.38, 32, 32), new T.MeshBasicMaterial({color: '#ffd36b'})); S.add(glowSprite('#ffb84a', 2.6)); S.children[S.children.length-1].position.set(2.6, 1.5, -2.5); sun.position.set(2.6, 1.5, -2.5); S.add(sun);
+        var halo = new T.Mesh(new T.RingGeometry(.55, 1.1, 64), new T.MeshBasicMaterial({color: '#ffcf5a', transparent: true, opacity: .08, side: T.DoubleSide, blending: T.AdditiveBlending, depthWrite: false})); halo.position.copy(sun.position); S.add(halo);
+        var sl = new T.PointLight('#ffcf5a', 2.2, 20); sl.position.copy(sun.position); S.add(sl);
+        tick.push(function(t){ drops.forEach(function(m, k){ var u = ((t*.25) + k/6) % 1; m.position.copy(path.getPoint(u)); }); halo.lookAt(cam.position); var p = 1 + .06*Math.sin(t*2); halo.scale.setScalar(p); tank.material.color.setHSL(0, 0, .93 + .02*Math.sin(t)); });
+        G.rotation.y = -.5; camPos = [0, 1.6, 9]; spin = .07;
+      },
+      roller: function(){
+        var wall = new T.Mesh(new T.BoxGeometry(5.4, 3.8, .15), M.matte('#d7d0c4', .95)); wall.position.z = -.2; G.add(wall);
+        var pc = document.createElement('canvas'); pc.width = 512; pc.height = 360; var px = pc.getContext('2d');
+        var ptex = new T.CanvasTexture(pc); ptex.encoding = T.sRGBEncoding;
+        var paintPlane = new T.Mesh(new T.PlaneGeometry(5.4, 3.8), new T.MeshStandardMaterial({map: ptex, transparent: true, roughness: .85})); paintPlane.position.z = -.12; G.add(paintPlane);
+        var roller = new T.Group(); G.add(roller);
+        var nap = new T.Mesh(new T.CylinderGeometry(.24, .24, 1.3, 40), M.matte(A, .95)); nap.rotation.z = Math.PI/2; roller.add(nap);
+        var axle = new T.Mesh(new T.TorusGeometry(.3, .03, 8, 24, Math.PI), M.metal('#c0c6cc')); axle.position.set(.72, -.3, .05); axle.rotation.y = Math.PI/2; roller.add(axle);
+        var arm = new T.Mesh(new T.CylinderGeometry(.03, .03, 1.1, 12), M.metal('#c0c6cc')); arm.position.set(.72, -.85, .05); roller.add(arm);
+        var handle = new T.Mesh(new T.CylinderGeometry(.09, .07, .9, 24), M.matte('#2b2b2b', .5)); handle.position.set(.72, -1.75, .05); roller.add(handle);
+        roller.position.z = .18;
+        var sw = C.swatches || [A.getStyle()], ci = 0, prevY = null, lane = 0, lanes = 6;
+        px.clearRect(0,0,512,360);
+        tick.push(function(t){ var cyc = t*.55, k = Math.floor(cyc) % (lanes*2), dir = (Math.floor(cyc) % 2) ? -1 : 1, f = cyc % 1;
+          var laneIdx = Math.floor(k/2) % lanes; var x = -2.2 + laneIdx*.88; var y = dir > 0 ? -1.4 + f*2.8 : 1.4 - f*2.8;
+          roller.position.x = x; roller.position.y = y; nap.rotation.x -= .08*dir;
+          if (Math.floor(cyc) % (lanes*2) === 0 && f < .05 && (window._t3dlast || -1) !== Math.floor(cyc)){ window._t3dlast = Math.floor(cyc); if (cyc > 1){ ci = (ci + 1) % sw.length; } nap.material.color.set(sw[ci]).convertSRGBToLinear(); }
+          var cx = (x + 2.7)/5.4*512, cy = (1.9 - y)/3.8*360; px.fillStyle = sw[ci]; px.globalAlpha = .9; px.fillRect(cx - 70, cy - 18, 140, 36); px.globalAlpha = 1; ptex.needsUpdate = true; });
+        G.rotation.y = -.28; camPos = [0, .3, 8]; spin = 0;
+      },
+      roof: function(){
+        var house = new T.Group(); G.add(house);
+        var walls = new T.Mesh(new T.BoxGeometry(3.2, 1.6, 2.4), M.matte('#d9cbb4', .8)); walls.position.y = -.8; house.add(walls);
+        var door = new T.Mesh(new T.BoxGeometry(.5, .9, .05), M.matte('#6b4f3a', .6)); door.position.set(.6, -1.15, 1.21); house.add(door);
+        var win = new T.Mesh(new T.BoxGeometry(.6, .5, .05), M.glow('#ffd58a', .8)); win.position.set(-.7, -.65, 1.21); house.add(win);
+        var slab = new T.Mesh(new T.BoxGeometry(3.6, .22, 2.8), M.matte('#9aa0a6', .9)); slab.position.y = .1; house.add(slab);
+        var memb = new T.Mesh(new T.BoxGeometry(3.6, .04, 2.8), new T.MeshPhysicalMaterial({color: A, roughness: .25, clearcoat: 1, clearcoatRoughness: .1})); memb.position.y = .235; memb.scale.x = .001; house.add(memb);
+        var parapet = new T.Mesh(new T.BoxGeometry(3.7, .25, .12), M.matte('#d9d4ca')); parapet.position.set(0, .32, 1.36); house.add(parapet);
+        var p2 = parapet.clone(); p2.position.z = -1.36; house.add(p2);
+        var gut = new T.Mesh(new T.CylinderGeometry(.07, .07, 1.9, 12), M.metal('#b0b7bf')); gut.position.set(1.72, -.75, 1.2); house.add(gut);
+        var N = small ? 500 : 1100, geo = new T.BufferGeometry(), P = new Float32Array(N*3), V = new Float32Array(N);
+        for (var n = 0; n < N; n++){ P[n*3] = (Math.random()-.5)*7; P[n*3+1] = Math.random()*6 - 1; P[n*3+2] = (Math.random()-.5)*5; V[n] = 4 + Math.random()*3; }
+        geo.setAttribute('position', new T.BufferAttribute(P, 3));
+        var rain = new T.Points(geo, new T.PointsMaterial({color: '#d6e7ff', size: .05, transparent: true, opacity: .9, depthWrite: false, blending: T.AdditiveBlending})); S.add(rain);
+        var spl = []; for (var s = 0; s < 18; s++){ var m = new T.Mesh(new T.RingGeometry(.02, .05, 16), new T.MeshBasicMaterial({color: '#d8e8ff', transparent: true, opacity: 0, side: T.DoubleSide})); m.rotation.x = -Math.PI/2; house.add(m); spl.push({m: m, t: Math.random()}); }
+        tick.push(function(t, dt){ var c = (t % 10)/10; memb.scale.x = Math.max(.001, Math.min(1, c/.45)); memb.position.x = -1.8 + 1.8*memb.scale.x;
+          for (var n = 0; n < N; n++){ P[n*3+1] -= V[n]*dt; var ox = P[n*3], oz = P[n*3+2]; if (P[n*3+1] < (Math.abs(ox) < 1.8 && Math.abs(oz) < 1.4 ? .26 : -1.6)){ P[n*3+1] = 5; } } geo.attributes.position.needsUpdate = true;
+          spl.forEach(function(o){ o.t += dt*1.6; if (o.t > 1){ o.t = 0; o.m.position.set((Math.random()-.5)*3.3, .26, (Math.random()-.5)*2.5); } o.m.scale.setScalar(1 + o.t*5); o.m.material.opacity = (1 - o.t)*.8; }); });
+        G.rotation.y = -.6; camPos = [0, 3.2, 8.4]; look = [0, -.3, 0]; spin = .1;
+      },
+      car: function(scan){
+        var s = new T.Shape(); var pts = [[40,222],[40,202],[52,192],[75,188],[122,182],[142,152],[166,132],[201,128],[262,128],[291,130],[313,152],[331,180],[352,186],[368,190],[372,200],[372,230],[366,242],[50,242],[40,236]];
+        var sp2 = new T.SplineCurve(pts.concat([pts[0]]).map(function(p){ return new T.Vector2((p[0]-206)/58, -(p[1]-200)/58); })); s.setFromPoints(sp2.getPoints(120));
+        var bodyMat = M.paint(C.swatches ? C.swatches[0] : (C.body || A));
+        var body = new T.Mesh(new T.ExtrudeGeometry(s, {depth: 1.9, bevelEnabled: true, bevelThickness: .22, bevelSize: .16, bevelSegments: 6, curveSegments: 16}), bodyMat); body.geometry.center(); body.position.y = .15; G.add(body);
+        var ws = new T.Shape(); [[136,182],[152,156],[172,142],[200,140],[262,140],[283,142],[299,158],[313,182]].forEach(function(p, i){ var x = (p[0]-206)/58, y = -(p[1]-200)/58; i ? ws.lineTo(x, y) : ws.moveTo(x, y); }); ws.closePath();
+        var win = new T.Mesh(new T.ExtrudeGeometry(ws, {depth: 2.42, bevelEnabled: false}), new T.MeshPhysicalMaterial({color: '#0b1118', metalness: .4, roughness: .04, clearcoat: 1, envMapIntensity: 2})); win.geometry.translate(0, 0, -1.21); win.position.set(body.position.x + .0, body.position.y + .0, 0);
+        G.add(win);
+        // align windows with the centred body
+        var raw = new T.Box3(); s.getPoints().forEach(function(p){ raw.expandByPoint(new T.Vector3(p.x, p.y, 0)); }); var cx = (raw.max.x + raw.min.x)/2, cy = (raw.max.y + raw.min.y)/2; win.position.set(-cx, -cy + .15 + .02, 0);
+        var wheel = function(x, z){ var w = new T.Group(); var tire = new T.Mesh(new T.TorusGeometry(.42, .2, 20, 48), M.matte('#0c0d0f', .9)); var rim = new T.Mesh(new T.CylinderGeometry(.3, .3, .26, 10), M.metal('#d5dae0', .12)); rim.rotation.x = Math.PI/2; w.add(tire, rim); w.position.set(x - cx, -.66 - cy + .15, z); G.add(w); return w; };
+        var w1 = wheel((99-206)/58, 1.12), w2 = wheel((303-206)/58, 1.12), w3 = wheel((99-206)/58, -1.12), w4 = wheel((303-206)/58, -1.12);
+        var head = new T.Mesh(new T.BoxGeometry(.08, .16, .5), M.glow('#fff4d6', 2)); head.position.set((40-206)/58 - cx + .02, (-(208-200)/58) - cy + .15, .55); G.add(head); var h2 = head.clone(); h2.position.z = -.55; G.add(h2);
+        var tail = new T.Mesh(new T.BoxGeometry(.06, .14, .45), M.glow('#ff2d3d', 1.6)); tail.position.set((372-206)/58 - cx - .02, (-(202-200)/58) - cy + .15, .6); G.add(tail); var t2 = tail.clone(); t2.position.z = -.6; G.add(t2);
+        shadow.scale.set(1.5, .9, 1); shadow.position.y = -1.42;
+        if (scan){
+          var sm = new T.Mesh(new T.PlaneGeometry(.05, 3.4), new T.MeshBasicMaterial({color: A, transparent: true, opacity: .9, blending: T.AdditiveBlending, side: T.DoubleSide, depthWrite: false})); var band = new T.Mesh(new T.PlaneGeometry(.9, 3.4), new T.MeshBasicMaterial({color: A, transparent: true, opacity: .12, blending: T.AdditiveBlending, side: T.DoubleSide, depthWrite: false}));
+          var sg = new T.Group(); sg.add(sm); band.position.x = -.45; sg.rotation.y = Math.PI/2; var sg2 = new T.Group(); sg2.add(sg); G.add(sg2);
+          var wire = new T.Mesh(body.geometry, new T.MeshBasicMaterial({color: A, wireframe: true, transparent: true, opacity: .0})); wire.position.copy(body.position); G.add(wire);
+          tick.push(function(t){ var u = ((t*.28) % 1); sg2.position.x = -3.4 + u*6.8; sg2.position.z = 0; wire.material.opacity = .18 + .1*Math.sin(t*3); });
+        }
+        var sw = C.swatches;
+        if (sw){ var ui = sec.querySelector('.t3d-ui'); var cur = new T.Color(sw[0]).convertSRGBToLinear(), tgt = cur.clone();
+          sw.forEach(function(c, i){ var b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', 'צבע ' + (i+1)); b.setAttribute('aria-pressed', i === 0); b.onclick = function(){ ui.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); tgt.set(c).convertSRGBToLinear(); auto = false; }; ui.appendChild(b); });
+          var auto = true, ai = 0, last = 0;
+          tick.push(function(t){ if (auto && t - last > 3.2){ last = t; ai = (ai + 1) % sw.length; tgt.set(sw[ai]).convertSRGBToLinear(); ui.querySelectorAll('button').forEach(function(x, i){ x.setAttribute('aria-pressed', i === ai); }); } cur.lerp(tgt, .06); bodyMat.color.copy(cur); });
+        }
+        tick.push(function(t, dt){ [w1,w2,w3,w4].forEach(function(w){ w.rotation.z -= dt*.0; }); });
+        G.rotation.y = -.6; camPos = [0, 1.5, 8.6]; spin = .16;
+      },
+      sofa: function(clean){
+        // upholstered 3-seat sofa; fabric colour swaps (swatches) or stains wiped by a foam sweep (clean)
+        var fab = new T.MeshStandardMaterial({color: C.fabric || A, roughness: .92, metalness: 0}); bodyMat = fab;
+        var leg = M.metal('#b89a6a', .35);
+        var base = new T.Mesh(rb(4.2, .55, 1.7, .18), fab); base.position.y = -.85; G.add(base);
+        var back = new T.Mesh(rb(4.2, 1.25, .45, .2), fab); back.position.set(0, -.05, -.62); back.rotation.x = -.12; G.add(back);
+        [-2.12, 2.12].forEach(function(x){ var a = new T.Mesh(rb(.42, .95, 1.75, .18), fab); a.position.set(x, -.48, 0); G.add(a); });
+        var cush = [];
+        [-1.36, 0, 1.36].forEach(function(x){ var c = new T.Mesh(rb(1.3, .32, 1.35, .14), fab); c.position.set(x, -.43, .14); G.add(c); cush.push(c);
+          var b = new T.Mesh(rb(1.26, .9, .3, .14), fab); b.position.set(x, .05, -.32); b.rotation.x = -.16; G.add(b); });
+        [[-1.9,.62],[1.9,.62],[-1.9,-.62],[1.9,-.62]].forEach(function(p){ var l = new T.Mesh(new T.CylinderGeometry(.06, .04, .4, 16), leg); l.position.set(p[0], -1.3, p[1]); G.add(l); });
+        // seam lines (piping)
+        cush.forEach(function(c){ var p = new T.Mesh(new T.TorusGeometry(.64, .018, 6, 40), M.matte(A2, .5)); p.scale.set(1, .1, 1.04); p.rotation.x = Math.PI/2; p.position.copy(c.position); p.position.y += .16; G.add(p); });
+        if (clean){
+          var stains = [];
+          [[-1.4,.15],[.3,.3],[1.2,.05],[-.4,.0],[.9,.4]].forEach(function(p, i){ var s = new T.Mesh(new T.CircleGeometry(.16 + (i%3)*.05, 24), new T.MeshBasicMaterial({color: '#5a3b1c', transparent: true, opacity: .7, depthWrite: false})); s.rotation.x = -Math.PI/2; s.position.set(p[0], -.155, p[1]+.1); s.renderOrder = 2; G.add(s); stains.push(s); });
+          var bar = new T.Group(); var head = new T.Mesh(rb(.22, .14, 1.4, .06), M.paint(A2)); bar.add(head); var mist = glowSprite(A2, 1.6); mist.material.opacity = .5; mist.position.y = -.1; bar.add(mist);
+          var bubbles = []; for (var i = 0; i < 26; i++){ var bb = new T.Mesh(new T.SphereGeometry(.035 + Math.random()*.05, 12, 8), M.glass(.45)); bar.add(bb); bubbles.push([bb, Math.random()*6, (Math.random()-.5)*1.2]); }
+          bar.position.y = -.12; G.add(bar);
+          tick.push(function(t){ var u = (t*.16) % 1, x = -2.2 + u*4.4; bar.position.x = x;
+            bubbles.forEach(function(b){ var k = (t*.8 + b[1]) % 1; b[0].position.set((Math.random()-.5)*.08, k*.9, b[2]); b[0].scale.setScalar(1 - k); });
+            stains.forEach(function(s){ var on = u < .02; if (on) s.material.opacity = .7; else if (s.position.x < x) s.material.opacity = Math.max(0, s.material.opacity - .02); }); });
+        }
+        G.rotation.y = -.5; camPos = [0, 1.6, 8.4]; spin = .12; G.userData.wide = 1;
+      },
+      ac: function(){
+        // wall split unit with louvre sweep and cold airflow particles
+        var body = new T.Mesh(rb(3.6, 1.05, .8, .22), M.paint('#f4f6f8')); G.add(body);
+        var strip = new T.Mesh(new T.BoxGeometry(3.3, .06, .02), M.glow(A, 1.6)); strip.position.set(0, .18, .41); G.add(strip);
+        var disp = new T.Mesh(new T.PlaneGeometry(.42, .16), M.glow(A2, 2.2)); disp.position.set(1.25, .02, .41); G.add(disp);
+        var louv = new T.Mesh(new T.BoxGeometry(3.2, .05, .32), M.paint('#dfe3e8')); var lg = new T.Group(); louv.position.z = .16; lg.add(louv); lg.position.set(0, -.5, .2); G.add(lg);
+        var N = small ? 160 : 320, geo = new T.BufferGeometry(), pos = new Float32Array(N*3), seed = [];
+        for (var i = 0; i < N; i++){ seed.push([Math.random(), (Math.random()-.5)*3.1, Math.random()]); }
+        geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+        var pts = new T.Points(geo, new T.PointsMaterial({color: A, size: .07, map: glowTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: .85})); G.add(pts);
+        tick.push(function(t){ var a = .35 + .25*Math.sin(t*.9); lg.rotation.x = a;
+          for (var i = 0; i < N; i++){ var s = seed[i], k = (t*.35 + s[0]) % 1; pos[i*3] = s[1]*(1 + k*.35); pos[i*3+1] = -.55 - k*2.4*(.6 + a*.6) + Math.sin(t*2 + s[2]*9)*.05; pos[i*3+2] = .35 + k*2.6; }
+          geo.attributes.position.needsUpdate = true; pts.material.opacity = .85; });
+        G.position.y = .7; camPos = [0, .6, 9]; look = [0, -.2, 0]; spin = .08; G.userData.wide = 1;
+      },
+      speaker: function(){
+        // car audio: subwoofer cone pumping + sound rings + EQ bars
+        var box = new T.Mesh(rb(2.6, 2.6, 1.2, .2), M.matte('#15161a', .7)); box.position.z = -.4; G.add(box);
+        var ring = new T.Mesh(new T.TorusGeometry(1.02, .09, 16, 64), M.metal('#9aa0a8', .3)); ring.position.z = .22; G.add(ring);
+        var cone = new T.Mesh(new T.ConeGeometry(.98, .5, 64, 1, true), new T.MeshStandardMaterial({color: '#202227', roughness: .5, metalness: .4, side: T.DoubleSide})); cone.rotation.x = -Math.PI/2; cone.position.z = .02; G.add(cone);
+        var cap = new T.Mesh(new T.SphereGeometry(.32, 32, 16, 0, Math.PI*2, 0, Math.PI/2), M.paint(A)); cap.rotation.x = Math.PI/2; cap.position.z = .22; G.add(cap);
+        var halo = glowSprite(A, 3); halo.material.opacity = .35; halo.position.z = .3; G.add(halo);
+        var waves = []; for (var i = 0; i < 4; i++){ var w = new T.Mesh(new T.TorusGeometry(1.1, .015, 8, 80), new T.MeshBasicMaterial({color: A2, transparent: true, blending: T.AdditiveBlending, depthWrite: false})); G.add(w); waves.push(w); }
+        var bars = []; for (var j = 0; j < 9; j++){ var b = new T.Mesh(new T.BoxGeometry(.16, 1, .16), M.glow(j % 2 ? A : A2, 1.4)); b.position.set(-1.2 + j*.3, -1.65, .1); G.add(b); bars.push(b); }
+        tick.push(function(t){ var beat = Math.pow(Math.max(0, Math.sin(t*Math.PI*2*1.1)), 6); cone.position.z = .02 + beat*.16; cap.position.z = .22 + beat*.16; halo.material.opacity = .2 + beat*.5;
+          waves.forEach(function(w, i){ var k = (t*.5 + i/4) % 1; w.scale.setScalar(1 + k*1.6); w.position.z = .3 + k*1.2; w.material.opacity = (1-k)*.7; });
+          bars.forEach(function(b, i){ var h = .25 + Math.abs(Math.sin(t*3 + i*.8))*.9*(.6 + beat*.6); b.scale.y = h; b.position.y = -1.65 + h/2 - .5; }); });
+        G.rotation.y = -.35; camPos = [0, .4, 8.2]; spin = .1;
+      },
+      glass: function(){
+        // glazier: a tempered glass pane on a stand, light sweep + cutter wheel scoring a line
+        var pane = new T.Mesh(new T.BoxGeometry(2.6, 3.2, .06), M.glass(.3)); G.add(pane);
+        var edge = new T.LineSegments(new T.EdgesGeometry(pane.geometry), new T.LineBasicMaterial({color: A2, transparent: true, opacity: .8})); G.add(edge);
+        var frame = new T.Mesh(new T.BoxGeometry(2.9, .12, .5), M.metal('#7d858f', .35)); frame.position.y = -1.66; G.add(frame);
+        var sweep = new T.Mesh(new T.PlaneGeometry(.35, 3.6), new T.MeshBasicMaterial({color: '#ffffff', transparent: true, opacity: .35, blending: T.AdditiveBlending, depthWrite: false})); sweep.rotation.z = .35; sweep.position.z = .05; G.add(sweep);
+        var cutter = new T.Group(); var wh = new T.Mesh(new T.CylinderGeometry(.09, .09, .03, 24), M.metal('#e8e8e8', .2)); wh.rotation.x = Math.PI/2; cutter.add(wh); var hd = new T.Mesh(new T.CylinderGeometry(.06, .08, .9, 16), M.paint(A)); hd.position.y = .5; cutter.add(hd); cutter.position.z = .1; G.add(cutter);
+        var spark = glowSprite(A, .6); cutter.add(spark);
+        var line = new T.Mesh(new T.PlaneGeometry(1, .015), new T.MeshBasicMaterial({color: A, transparent: true, blending: T.AdditiveBlending})); line.position.set(0, .4, .04); G.add(line);
+        tick.push(function(t){ var u = (t*.25) % 1; sweep.position.x = -1.8 + u*3.6;
+          var c = (t*.3) % 1, x = -1.25 + c*2.5; cutter.position.set(x, .4, .1); wh.rotation.y = t*12; line.scale.x = Math.max(.001, c*2.5); line.position.x = -1.25 + c*1.25; spark.material.opacity = .5 + .5*Math.random(); });
+        G.rotation.y = -.45; camPos = [0, .6, 8]; spin = .15;
+      },
+      groom: function(){
+        // groomed poodle made of soft pom-poms + scissors snipping, bubbles and sparkles
+        var furM = new T.MeshStandardMaterial({color: C.fabric || '#efe3d0', roughness: .95}); var dark = M.matte('#1b1414', .4);
+        var pom = function(r, x, y, z, seg){ var g = new T.Group(); g.position.set(x, y, z); var core = new T.Mesh(new T.SphereGeometry(r, 32, 24), furM); g.add(core);
+          for (var i = 0; i < (seg || 18); i++){ var v = new T.Vector3(Math.random()*2-1, Math.random()*2-1, Math.random()*2-1).normalize(); var b = new T.Mesh(new T.SphereGeometry(r*.42, 14, 10), furM); b.position.copy(v.multiplyScalar(r*.78)); g.add(b); }
+          G.add(g); return g; };
+        var dog = new T.Group(); G.add(dog);
+        var body = pom(.95, 0, -.75, -.2, 26), chest = pom(.7, 0, -.2, .35, 18), head = pom(.62, 0, .75, .35, 20), top = pom(.42, 0, 1.35, .25, 14);
+        var earL = pom(.32, -.62, .55, .3, 10), earR = pom(.32, .62, .55, .3, 10), earL2 = pom(.26, -.66, .15, .3, 8), earR2 = pom(.26, .66, .15, .3, 8);
+        var snout = new T.Mesh(new T.SphereGeometry(.26, 24, 16), M.matte(C.fabric || '#efe3d0', .8)); snout.scale.set(1, .85, 1.5); snout.position.set(0, .62, .95); G.add(snout);
+        var nose = new T.Mesh(new T.SphereGeometry(.11, 20, 16), M.paint('#141010')); nose.position.set(0, .68, 1.22); G.add(nose);
+        [-.22, .22].forEach(function(x){ var e = new T.Mesh(new T.SphereGeometry(.075, 16, 12), M.paint('#120d0d')); e.position.set(x, .86, .9); G.add(e); var s = new T.Mesh(new T.SphereGeometry(.022, 8, 6), M.glow('#ffffff', 1.5)); s.position.set(x + .02, .89, .97); G.add(s); });
+        var bow = new T.Group(); [-1, 1].forEach(function(s){ var w = new T.Mesh(new T.ConeGeometry(.14, .26, 16), M.paint(A)); w.rotation.z = s*Math.PI/2; w.position.x = s*.14; bow.add(w); }); bow.add(new T.Mesh(new T.SphereGeometry(.07, 12, 10), M.paint(A))); bow.position.set(.28, 1.55, .4); G.add(bow);
+        var sc = new T.Group(); var bl = M.metal('#e6e8ec', .15);
+        var mk = function(s){ var g = new T.Group(); var b = new T.Mesh(new T.BoxGeometry(1.3, .08, .03), bl); b.position.x = .65; g.add(b); var r = new T.Mesh(new T.TorusGeometry(.18, .05, 12, 32), M.paint(A)); r.position.set(-.25, s*.17, 0); g.add(r); return g; };
+        var s1 = mk(1), s2 = mk(-1); sc.add(s1, s2); sc.position.set(1.3, 1.2, .6); sc.rotation.z = -2.4; G.add(sc);
+        var bub = []; for (var j = 0; j < 18; j++){ var b2 = new T.Mesh(new T.SphereGeometry(.06 + Math.random()*.09, 16, 12), M.glass(.4)); G.add(b2); bub.push([b2, Math.random(), (Math.random()-.5)*3.4, (Math.random()-.5)*1.4]); }
+        var sp = []; for (var k = 0; k < 6; k++){ var s3 = glowSprite(k % 2 ? A : A2, .5); G.add(s3); sp.push(s3); }
+        tick.push(function(t){ var o = .2 + .2*Math.sin(t*7); s1.rotation.z = o; s2.rotation.z = -o; sc.position.y = 1.2 + Math.sin(t*1.1)*.25;
+          head.rotation.z = Math.sin(t*1.3)*.06; earL.position.y = .55 + Math.sin(t*2)*.03; earR.position.y = .55 - Math.sin(t*2)*.03;
+          bub.forEach(function(b){ var u = (t*.16 + b[1]) % 1; b[0].position.set(b[2] + Math.sin(t + b[1]*9)*.15, -1.5 + u*3.6, b[3]); b[0].scale.setScalar(Math.sin(u*Math.PI)); });
+          sp.forEach(function(s, i){ var a = t*.6 + i; s.position.set(Math.cos(a)*1.8, .2 + Math.sin(a*1.3)*1.1, Math.sin(a)*1.2); s.material.opacity = .4 + .4*Math.sin(t*3 + i); }); });
+        G.rotation.y = -.35; camPos = [0, .9, 8.6]; look = [0, .1, 0]; spin = .14;
+      },
+      refinish: function(){
+        // kitchen cabinet refinishing: doors repaint from worn to new colour (swatches) with a spray sweep
+        var carc = M.matte('#e7e2da', .7); var D = [];
+        var bodyM = new T.Mesh(rb(3.6, 2.4, 1.1, .05), carc); bodyM.position.z = -.6; G.add(bodyM);
+        var top = new T.Mesh(new T.BoxGeometry(3.8, .12, 1.3), M.paint('#2b2b2b')); top.position.set(0, 1.27, -.5); G.add(top);
+        bodyMat = M.paint(C.fabric || A);
+        var old = M.matte('#8a7a62', .9);
+        [-1.35, -.45, .45, 1.35].forEach(function(x, i){ var g = new T.Group(); g.position.set(x - .43, 0, 0); var d = new T.Mesh(rb(.84, 2.2, .08, .03), old); d.position.x = .43; g.add(d);
+          var h = new T.Mesh(new T.BoxGeometry(.04, .5, .05), M.metal('#cfcfcf', .2)); h.position.set(.75, 0, .06); g.add(h); G.add(g); D.push([g, d]); });
+        var spray = new T.Group(); var gun = new T.Mesh(new T.CylinderGeometry(.08, .1, .5, 16), M.paint(A2)); gun.rotation.x = Math.PI/2; spray.add(gun); var mist = glowSprite(A, 1.4); mist.position.z = -.4; spray.add(mist); spray.position.z = 1; G.add(spray);
+        tick.push(function(t){ var u = (t*.14) % 1, x = -1.9 + u*3.8; spray.position.x = x; spray.position.y = Math.sin(t*5)*.7;
+          D.forEach(function(p, i){ var dx = -1.35 + i*.9; p[1].material = (u > .03 && x > dx) ? bodyMat : old; p[0].rotation.y = -Math.max(0, Math.sin((t*.5 + i*.6)))*.35*(i === 3 ? 1 : 0); }); });
+        G.rotation.y = -.35; camPos = [0, .8, 8.4]; spin = .1; G.userData.wide = 1;
+      }
+    };
+    var kind = C.kind;
+    if (kind === 'car-paint') K.car(false); else if (kind === 'car-scan') K.car(true); else if (kind === 'sofa-clean') K.sofa(true); else K[kind]();
+    if (C.swatches && !/car/.test(kind) && bodyMat){ var ui2 = sec.querySelector('.t3d-ui'); var cur2 = new T.Color(C.swatches[0]).convertSRGBToLinear(), tg2 = cur2.clone(), auto2 = true, ai2 = 0, last2 = 0;
+      C.swatches.forEach(function(c, i){ var b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.setAttribute('aria-label', 'צבע ' + (i+1)); b.setAttribute('aria-pressed', i === 0); b.onclick = function(){ ui2.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); tg2.set(c).convertSRGBToLinear(); auto2 = false; }; ui2.appendChild(b); });
+      tick.push(function(t){ if (auto2 && t - last2 > 3.2){ last2 = t; ai2 = (ai2 + 1) % C.swatches.length; tg2.set(C.swatches[ai2]).convertSRGBToLinear(); ui2.querySelectorAll('button').forEach(function(x, i){ x.setAttribute('aria-pressed', i === ai2); }); } cur2.lerp(tg2, .06); bodyMat.color.copy(cur2); }); }
+
+    var done = new Set();
+    S.traverse(function(o){ if (o.isLight && !done.has(o)){ done.add(o); if (!o.userData.lin) { o.color.convertSRGBToLinear(); } }
+      [].concat(o.material || []).forEach(function(m){ if (done.has(m)) return; done.add(m); if (m.color && !m.map) m.color.convertSRGBToLinear(); if (m.emissive) m.emissive.convertSRGBToLinear(); }); });
+    cam.position.set(camPos[0], camPos[1], camPos[2]); cam.lookAt(look[0], look[1], look[2]);
+    var size = function(){ var w = canvas.clientWidth, h = canvas.clientHeight; R.setSize(w, h, false); cam.aspect = w/h; cam.fov = w < 640 ? 40 : 34; var k = w < 640 ? Math.max(1.5, 1.9*640/Math.max(w,320)*.62) : 1; cam.position.set(camPos[0]*k, camPos[1]*k, camPos[2]*k); cam.lookAt(look[0], look[1], look[2]); cam.updateProjectionMatrix(); var x0 = G.userData.x0 || 0, y0 = G.userData.y0 || 0; var wide = /car|breakers|roller|sofa|ac|refinish/.test(kind); G.position.x = w < 640 ? x0*.3 : x0 - (wide ? 1.7 : 1.2); G.position.y = w < 640 ? y0 + .75 : y0; };
+    G.userData.x0 = G.position.x; G.userData.y0 = G.position.y; size(); addEventListener('resize', size);
+
+    // drag to rotate with inertia
+    var drag = false, lx = 0, vel = 0, tilt = 0, ty = 0;
+    canvas.addEventListener('pointerdown', function(e){ drag = true; lx = e.clientX; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', function(e){ if (drag){ var d = (e.clientX - lx)/innerWidth*6; vel = d; G.rotation.y += d; lx = e.clientX; } else if (e.pointerType === 'mouse'){ var r = canvas.getBoundingClientRect(); ty = ((e.clientY - r.top)/r.height - .5)*.25; } });
+    addEventListener('pointerup', function(){ drag = false; });
+
+    var vis = true; new IntersectionObserver(function(es){ vis = es[0].isIntersecting; }).observe(canvas);
+    var clock = new T.Clock(), t = 0;
+    var frame = function(){ requestAnimationFrame(frame); if (!vis || document.hidden) { clock.getDelta(); return; }
+      var dt = Math.min(clock.getDelta(), .05); t += dt;
+      if (!drag){ G.rotation.y += vel + spin*dt*(reduce ? 0 : 1); vel *= .94; }
+      tilt += (ty - tilt)*.05; G.rotation.x = (G.userData.rx || 0) + tilt;
+      tick.forEach(function(f){ f(t, dt); }); R.render(S, cam); };
+    G.userData.rx = G.rotation.x;
+    if (reduce){ t = 2.2; tick.forEach(function(f){ f(t, .016); }); R.render(S, cam); addEventListener('resize', function(){ R.render(S, cam); }); canvas.addEventListener('pointermove', function(){ if (drag) R.render(S, cam); }); }
+    else frame();
+  }
+  var fail = function(){ sec.querySelector('.t3d-in').insertAdjacentHTML('beforeend', '<div class="t3d-fallback"></div>'); };
+  if (window.THREE) { try { go(); } catch(e){ console.error(e); fail(); } return; }
+  var sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; sc.async = true;
+  sc.onload = function(){ try { go(); } catch(e){ console.error(e); fail(); } }; sc.onerror = fail;
+  new IntersectionObserver(function(es, o){ if (es[0].isIntersecting){ o.disconnect(); document.head.appendChild(sc); } }, {rootMargin: '400px'}).observe(sec);
+})();
+</script>
+<script>window.BOOST={"trade": "חידוש מטבחים"};</script>
+<script>/* Google preview band: shows the owner how this page would look as a search result. Injected after the 3D band. */
+(function(){
+  var D = (typeof SITE !== 'undefined') ? SITE : {}; var C = window.T3D || {}; var B = window.BOOST || {};
+  var main = document.querySelector('main'); if (!main || !D.business) return; var NAME = B.name || D.business;
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var trade = B.trade || D.trade || '', city = B.city || D.city || '';
+  var q = B.query || (trade + ' ' + city).trim();
+  var slug = location.pathname.split('/').filter(function(x){ return x && !/\.html$/.test(x); }).pop() || 'business';
+  var rating = D.rating, reviews = D.reviews;
+  var desc = (B.desc || D.intro || D.tagline || '').slice(0, 150);
+  var stars = ''; if (rating){ for (var i = 1; i <= 5; i++) stars += '<i style="opacity:' + (rating >= i - .25 ? 1 : .25) + '">★</i>'; }
+  var bg1 = C.bg1 || '#0c0e13', bg2 = C.bg2 || '#1a1d26', ink = C.ink || '#f3f5fa', acc = C.accent || '#7cf3ff';
+  var css = document.createElement('style');
+  css.textContent = '.gpv{padding:clamp(48px,8vw,96px) max(16px,5vw);background:linear-gradient(180deg,' + bg1 + ',' + bg2 + ');color:' + ink + ';direction:rtl}' +
+    '.gpv-w>*{min-width:0}.gpv-w{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}' +
+    '.gpv-eye{font-size:13px;letter-spacing:.14em;opacity:.7}.gpv h2{margin:10px 0 12px;font-size:clamp(28px,3.4vw,42px);line-height:1.05;text-wrap:balance}.gpv p{margin:0;opacity:.82;line-height:1.6;font-size:16px}' +
+    '.gpv ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.gpv li{padding:8px 12px;border-radius:999px;font-size:14px;border:1px solid color-mix(in srgb,' + ink + ' 18%,transparent);background:color-mix(in srgb,' + acc + ' 10%,transparent)}' +
+    '.gpv-card{background:#fff;color:#202124;border-radius:22px;padding:18px 18px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);font-family:Arial,Helvetica,sans-serif;transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);transition:transform .6s}' +
+    '.gpv-card:hover{transform:none}.gpv-bar{display:flex;align-items:center;gap:10px;border:1px solid #dfe1e5;border-radius:999px;padding:10px 16px;font-size:16px;box-shadow:0 1px 6px rgba(32,33,36,.18)}' +
+    '.gpv-bar b{font-weight:400;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gpv-bar b::after{content:"";display:inline-block;width:2px;height:1.1em;background:#1a73e8;margin-inline-start:2px;vertical-align:-3px;animation:gpvb 1s steps(1) infinite}@keyframes gpvb{50%{opacity:0}}' +
+    '.gpv-tabs{display:flex;gap:18px;font-size:13px;color:#5f6368;margin:14px 6px 12px;border-bottom:1px solid #ebebeb;padding-bottom:8px}.gpv-tabs span:first-child{color:#1a73e8;border-bottom:3px solid #1a73e8;padding-bottom:6px;margin-bottom:-9px}' +
+    '.gpv-r{padding:10px 6px;border-radius:12px;animation:gpvin .8s .3s both}.gpv-r.hl{background:linear-gradient(90deg,rgba(26,115,232,.06),rgba(26,115,232,0))}@keyframes gpvin{from{opacity:0;transform:translateY(10px)}}' +
+    '.gpv-site{display:flex;align-items:center;gap:10px;font-size:14px}.gpv-fav{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:' + acc + ';color:' + bg1 + '}' +
+    '.gpv-site small{display:block;color:#4d5156;font-size:12px;direction:ltr;text-align:right}.gpv-t{display:block;color:#1a0dab;font-size:20px;line-height:1.3;margin:6px 0 3px;text-decoration:none}' +
+    '.gpv-st{font-size:13px;color:#70757a}.gpv-st i{color:#fbbc04;font-style:normal}.gpv-d{font-size:14px;color:#4d5156;line-height:1.55;margin-top:4px}' +
+    '.gpv-sk{height:10px;border-radius:6px;background:#eef0f3;margin:10px 6px 0}.gpv-note{font-size:12px;opacity:.6;margin-top:14px}' +
+    '@media (max-width:820px){.gpv-w{grid-template-columns:minmax(0,1fr)}.gpv-card{transform:none}}';
+  document.head.appendChild(css);
+  var sec = document.createElement('section'); sec.className = 'gpv'; sec.setAttribute('aria-label', 'ככה העסק יופיע בגוגל');
+  sec.innerHTML = '<div class="gpv-w"><div><span class="gpv-eye">' + esc(B.eyebrow || 'מה האתר הזה עושה בשבילך') + '</span><h2>' + esc(B.title || ('כשמחפשים "' + q + '", יש לך עמוד משלך בגוגל.')) + '</h2>' +
+    '<p>' + esc(B.text || 'אתר בשם העסק הוא עמוד שגוגל קורא ומציג. הלקוח רואה את הביקורות, לוחץ על וואטסאפ ומדבר איתך ישר, בלי אינדקס באמצע ובלי עמלה על פנייה.') + '</p>' +
+    '<ul><li>עמוד שגוגל קורא</li><li>הביקורות שלך מגוגל</li><li>וואטסאפ בלחיצה</li><li>בלי עמלה לאף אחד</li></ul></div>' +
+    '<div><div class="gpv-card" aria-hidden="true"><div class="gpv-bar"><span>🔍</span><b>' + esc(q) + '</b></div>' +
+    '<div class="gpv-tabs"><span>הכל</span><span>מפות</span><span>תמונות</span><span>עוד</span></div>' +
+    '<div class="gpv-r hl"><div class="gpv-site"><span class="gpv-fav">' + esc(NAME.trim().charAt(0)) + '</span><span>' + esc(NAME) + '<small>' + esc(B.domain || ('www.' + slug + '.co.il')) + '</small></span></div>' +
+    '<a class="gpv-t">' + esc(NAME + ' | ' + trade + (city ? ' ב' + city : '')) + '</a>' +
+    (rating ? '<div class="gpv-st">' + stars + ' ' + esc(rating) + (reviews ? ' · ' + esc(reviews) + ' ביקורות' : '') + '</div>' : '') +
+    '<div class="gpv-d">' + esc(desc) + '</div></div><div class="gpv-sk" style="width:70%"></div><div class="gpv-sk" style="width:88%"></div><div class="gpv-sk" style="width:52%"></div></div>' +
+    '<div class="gpv-note">המחשה. הכתובת לדוגמה, והמיקום בתוצאות נקבע על ידי גוגל.</div></div></div>';
+  var after = main.querySelector('.t3d') || main.firstElementChild;
+  var place = function(){ var a = main.querySelector('.t3d') || after; a.after(sec); };
+  if (main.querySelector('.t3d')) place(); else setTimeout(place, 0);
+})();
+</script>
+
+<script>window.UPG={"name": "אומנות הצבע", "wa": "972502515192", "trades": ["דלתות מטבח", "ארון", "רהיט", "אחר"], "biz": "אומנות הצבע"};</script>
+<script>/* Lead form section + add-ons card (cart: a11y 199, CRM 199/yr, articles 111/mo -> /pay/). Config: window.UPG = {name, wa, trades, base, pkg, biz, articles, crm} */
+(function(){
+  var C = window.UPG || {}; var main = document.querySelector('main') || document.getElementById('app'); if (!main) return;
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var css = document.createElement('style');
+  css.textContent =
+  '.lead{padding:clamp(56px,8vw,96px) max(16px,5vw);background:#f4f1ec;color:#18181b;direction:rtl}' +
+  '.lead-w{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:start}' +
+  '.lead .eye{font-size:13px;letter-spacing:.16em;color:#6b4f2a;font-weight:700}.lead h2{margin:10px 0 12px;font-size:clamp(30px,3.6vw,44px);line-height:1.08;color:#18181b}.lead p{margin:0 0 10px;color:#4b4b52;line-height:1.6}' +
+  '.lead ul{margin:14px 0 0;padding:0;list-style:none}.lead li{padding:8px 0;border-bottom:1px solid #e2ddd4;font-size:15px;color:#33333a}.lead li b{color:#18181b}' +
+  '.lead form{background:#fff;border-radius:20px;padding:22px;box-shadow:0 20px 50px -24px rgba(0,0,0,.25)}' +
+  '.lead label{display:block;font-weight:700;margin:12px 0 6px;font-size:15px;color:#18181b}.lead label:first-child{margin-top:0}' +
+  '.lead input,.lead select,.lead textarea{width:100%;font:inherit;font-size:16px;color:#18181b;background:#faf8f5;border:1.5px solid #d6d0c6;border-radius:12px;padding:12px}' +
+  '.lead textarea{min-height:90px;resize:vertical}.lead button{margin-top:16px;width:100%;min-height:52px;border:0;border-radius:14px;background:#18181b;color:#fff;font:700 17px/1 inherit;cursor:pointer}' +
+  '.lead .ok{margin-top:10px;font-size:14px;color:#2f6b3a;min-height:1.2em}.lead .note{font-size:13px;color:#6b6b72;margin-top:10px}' +
+  '.addons{margin:22px auto 0;max-width:1100px;display:grid;grid-template-columns:1fr 1fr;gap:14px;direction:rtl}' +
+  '.addon2{padding:20px;border-radius:18px;border:1.5px dashed currentColor;opacity:.95}.addon2 small{font-size:12px;letter-spacing:.14em;opacity:.75}.addon2 h3{margin:6px 0 4px;font-size:20px;line-height:1.3}.addon2 b.p{font-size:26px}.addon2 p{margin:6px 0 0;opacity:.85;font-size:15px;line-height:1.55}' +
+  '@media(max-width:820px){.lead-w,.addons{grid-template-columns:minmax(0,1fr)}}';
+  document.head.appendChild(css);
+  var offer = document.getElementById('offer');
+  // 1. lead form section (demo of the CRM) before the offer
+  if (C.crm !== false){
+    var sec = document.createElement('section'); sec.className = 'lead'; sec.id = 'lead'; sec.setAttribute('aria-labelledby', 'lead-h');
+    var opts = (C.trades || ['הצעת מחיר', 'ייעוץ', 'אחר']).map(function(t){ return '<option>' + esc(t) + '</option>'; }).join('');
+    sec.innerHTML = '<div class="lead-w"><div><span class="eye">השאירו פרטים</span><h2 id="lead-h">נחזור אליכם עוד היום</h2>' +
+      '<p>ממלאים שלוש שורות, ו' + esc(C.name || 'אנחנו') + ' חוזר אליכם.</p>' +
+      '<ul><li><b>לבעל העסק:</b> כל פנייה נרשמת אוטומטית בטבלה מסודרת</li><li><b>תזכורת כל בוקר</b> למי עוד לא חזרת</li><li><b>סטטוס לכל לקוח:</b> חדש, הצעת מחיר, נסגר</li></ul></div>' +
+      '<form novalidate><label for="ld-n">שם</label><input id="ld-n" autocomplete="name" required>' +
+      '<label for="ld-p">טלפון</label><input id="ld-p" type="tel" inputmode="tel" autocomplete="tel" required>' +
+      '<label for="ld-s">במה אפשר לעזור?</label><select id="ld-s">' + opts + '</select>' +
+      '<label for="ld-m">כמה מילים <span style="font-weight:400;color:#6b6b72">(לא חובה)</span></label><textarea id="ld-m"></textarea>' +
+      '<button type="submit">שליחה</button><p class="ok" role="status" aria-live="polite"></p><p class="note">באתר לדוגמה הפנייה נפתחת בוואטסאפ.</p></form></div>';
+    if (offer && offer.parentNode) offer.parentNode.insertBefore(sec, offer); else main.appendChild(sec);
+    var f = sec.querySelector('form'), ok = sec.querySelector('.ok');
+    f.addEventListener('submit', function(e){ e.preventDefault(); var n = f.querySelector('#ld-n'), p = f.querySelector('#ld-p');
+      if (!n.value.trim()){ ok.textContent = 'חסר שם'; n.focus(); return; } if (p.value.replace(/\D/g, '').length < 9){ ok.textContent = 'חסר מספר טלפון'; p.focus(); return; }
+      var msg = 'פנייה חדשה מהאתר\nשם: ' + n.value.trim() + '\nטלפון: ' + p.value.trim() + '\nנושא: ' + f.querySelector('#ld-s').value + (f.querySelector('#ld-m').value.trim() ? '\n' + f.querySelector('#ld-m').value.trim() : '');
+      ok.textContent = 'נשלח, תודה!'; if (C.wa) window.open('https://wa.me/' + C.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); });
+  }
+  // 2. add-ons cart under the offer card -> /pay/
+  if (offer){
+    var anchor = offer.querySelector('.offer-card, .ocard, .card') || offer.querySelector('.wrap') || offer;
+    var base = C.base || 999, pkg = C.pkg || 'אתר עמוד אחד, הכל כלול לשנה הראשונה';
+    var A = [{k:'a',t:'נגישות',p:199,u:'',d:'תפריט נגישות והצהרת נגישות לפי ת"י 5568. חובה בחוק לעסק שנותן שירות לציבור. אפשר לנסות בכפתור הנגישות באתר הזה.'},
+             {k:'c',t:'מערכת פניות (CRM)',p:199,u:'לשנה',d:'טופס פנייה, כל פנייה מגיעה בוואטסאפ ובמייל, טבלה מסודרת ותזכורת כל בוקר למי לא חזרת.'}];
+    if (C.articles !== false) A.push({k:'w',t:'מאמר כל שבוע',p:111,u:'לחודש',d:'שולחים לי בוואטסאפ או בטופס, ואני עורכת, מסדרת לגוגל ומעלה. בלי התחייבות.'});
+    var box = document.createElement('div'); box.className = 'addons'; box.setAttribute('role','group'); box.setAttribute('aria-label','תוספות לבחירה');
+    box.innerHTML = A.map(function(x,i){ return '<button type="button" class="addon2" aria-pressed="false" data-i="'+i+'"><small>תוספת לבחירה</small><h3>'+x.t+'</h3><div><b class="p">'+x.p+' ₪</b> '+x.u+'</div><p>'+x.d+'</p><span class="tg">+ הוספה להזמנה</span></button>'; }).join('') +
+      '<div class="cartbar"><div><small>סה"כ להזמנה</small><b id="up-tot"></b></div><a class="cartgo" id="up-go">להזמנה ותשלום ←</a></div>';
+    var st = document.createElement('style');
+    st.textContent = '.addons{grid-template-columns:repeat(3,minmax(0,1fr))!important}.addon2{display:block;text-align:right;font:inherit;color:inherit;background:transparent;cursor:pointer;transition:.2s}.addon2 .tg{display:inline-block;margin-top:10px;font-weight:700;font-size:14px}.addon2[aria-pressed=true]{border-style:solid;box-shadow:inset 0 0 0 2px currentColor}.addon2[aria-pressed=true] .tg{font-size:0}.addon2[aria-pressed=true] .tg::before{content:"✓ נוסף להזמנה";font-size:14px}' +
+      '.cartbar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:18px;border:1.5px solid currentColor}.cartbar small{display:block;font-size:13px;opacity:.75}.cartbar b{font-size:28px}.cartgo{display:inline-block;padding:14px 24px;border-radius:12px;background:#17704A;color:#fff!important;text-decoration:none;font-weight:700}' +
+      '@media(max-width:820px){.addons{grid-template-columns:minmax(0,1fr)!important}}';
+    document.head.appendChild(st);
+    if (anchor === offer) offer.appendChild(box); else anchor.after(box);
+    var biz = C.biz || document.title.split(/[|\-–]/)[0].trim();
+    var on = {};
+    var upd = function(){ var t = base, q = 'n='+encodeURIComponent(biz)+'&p='+base+'&pkg='+encodeURIComponent(pkg);
+      A.forEach(function(x){ if (on[x.k]){ t += x.p; q += '&'+x.k+'=1'; } });
+      box.querySelector('#up-tot').textContent = t.toLocaleString('he-IL') + ' ₪';
+      box.querySelector('#up-go').href = 'https://sites.operoagents.com/pay/?' + q; };
+    box.addEventListener('click', function(e){ var b = e.target.closest('.addon2'); if (!b) return; var x = A[+b.dataset.i]; on[x.k] = !on[x.k]; b.setAttribute('aria-pressed', on[x.k]); upd(); });
+    upd();
+  }
+})();
+</script>
+<script>window.A11Y={"business": "אומנות הצבע", "phone": "050-251-5192", "date": "01/12/2026"};</script>
+<script>/* Accessibility toolbar + statement. Config: window.A11Y = {business, phone, date} */
+(function(){
+  var C = window.A11Y || {}; var d = document, h = d.documentElement;
+  if (!h.getAttribute('lang')) h.setAttribute('lang', 'he'); if (!h.getAttribute('dir')) h.setAttribute('dir', 'rtl');
+  var store = { get: function(k){ try { return localStorage.getItem('a11y-' + k); } catch(e){ return null; } }, set: function(k, v){ try { localStorage.setItem('a11y-' + k, v); } catch(e){} } };
+  var css = d.createElement('style');
+  css.textContent =
+  '.a11y-skip{position:fixed;top:12px;right:12px;transform:translateY(-200%);opacity:0;z-index:10001;background:#111;color:#fff;padding:10px 16px;border-radius:10px;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none;transition:transform .2s}.a11y-skip:focus{transform:none;opacity:1}' +
+  ':focus-visible{outline:3px solid #ffbf47!important;outline-offset:3px!important}' +
+  '.a11y-btn{position:fixed;z-index:10000;left:12px;bottom:96px;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:#1d4ed8;color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.85);display:grid;place-items:center;transition:transform .2s}' +
+  '.a11y-btn:hover{transform:scale(1.07)}.a11y-btn svg{width:28px;height:28px}' +
+  '.a11y-pan{position:fixed;z-index:10002;left:12px;bottom:154px;width:min(330px,calc(100vw - 28px));max-height:calc(100vh - 190px);overflow:auto;background:#fff;color:#111;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:16px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;direction:rtl;display:none}' +
+  '.a11y-pan.on{display:block}.a11y-pan h2{margin:0 0 10px;font-size:18px}.a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
+  '.a11y-pan button{font:inherit;min-height:48px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#111;cursor:pointer;padding:8px}.a11y-pan button[aria-pressed="true"]{background:#1d4ed8;color:#fff;border-color:#1d4ed8}' +
+  '.a11y-row{display:flex;gap:8px;margin:10px 0}.a11y-row button{flex:1}.a11y-pan .a11y-wide{width:100%;margin-top:8px}.a11y-x{position:absolute;inset-inline-end:10px;top:10px;min-height:36px!important;width:36px;padding:0!important;border-radius:50%!important}' +
+  '.a11y-dlg{border:0;border-radius:18px;padding:22px;max-width:min(620px,calc(100vw - 24px));max-height:85vh;color:#111;background:#fff;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;direction:rtl}.a11y-dlg::backdrop{background:rgba(0,0,0,.6)}.a11y-dlg h2{margin-top:0}.a11y-dlg button{font:inherit;padding:10px 18px;border-radius:10px;border:0;background:#1d4ed8;color:#fff;cursor:pointer}' +
+  'html.a11y-big{font-size:118%!important}html.a11y-big body{zoom:1.15}html.a11y-bigger body{zoom:1.3}' +
+  'html.a11y-contrast body{filter:contrast(1.35)}html.a11y-contrast .a11y-pan,html.a11y-contrast .a11y-dlg{filter:none}' +
+  'html.a11y-mono body{filter:grayscale(1)}html.a11y-contrast.a11y-mono body{filter:grayscale(1) contrast(1.35)}' +
+  'html.a11y-links a{text-decoration:underline!important;text-underline-offset:3px;outline:2px dashed #ffbf47;outline-offset:2px}' +
+  'html.a11y-font body,html.a11y-font body *:not(svg):not(svg *){font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.02em!important}' +
+  'html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}' +
+  'html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27><path d=%27M4 2l28 14-12 3-5 12z%27 fill=%27black%27 stroke=%27white%27 stroke-width=%272%27/></svg>") 4 2,auto!important}';
+  d.head.appendChild(css);
+  var main = d.querySelector('main'); if (main && !main.id) main.id = 'main';
+  var skip = d.createElement('a'); skip.className = 'a11y-skip'; skip.href = '#' + (main ? main.id : 'app'); skip.textContent = 'דילוג לתוכן'; d.body.prepend(skip);
+  var btn = d.createElement('button'); btn.type = 'button'; btn.className = 'a11y-btn'; btn.setAttribute('aria-label', 'תפריט נגישות'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'a11y-pan');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="3.6" r="2.1"/><path d="M20.2 7.3c-2.6.7-5.4 1-8.2 1s-5.6-.3-8.2-1l-.5 1.9c2.1.6 4.3.9 6.5 1.1v3.2l-2.4 7.9 1.9.6 2.7-7h0l2.7 7 1.9-.6-2.4-7.9v-3.2c2.2-.2 4.4-.5 6.5-1.1z"/></svg>';
+  var pan = d.createElement('div'); pan.className = 'a11y-pan'; pan.id = 'a11y-pan'; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'הגדרות נגישות');
+  var opts = [['big', 'טקסט גדול'], ['contrast', 'ניגודיות גבוהה'], ['mono', 'שחור לבן'], ['links', 'הדגשת קישורים'], ['font', 'גופן קריא'], ['still', 'עצירת אנימציות'], ['cursor', 'סמן גדול']];
+  pan.innerHTML = '<button type="button" class="a11y-x" aria-label="סגירה">✕</button><h2>נגישות</h2><div class="a11y-grid">' +
+    opts.map(function(o){ return '<button type="button" data-k="' + o[0] + '" aria-pressed="false">' + o[1] + '</button>'; }).join('') +
+    '<button type="button" data-reset>איפוס</button></div><button type="button" class="a11y-wide" data-stmt>הצהרת נגישות</button>';
+  d.body.append(btn, pan);
+  var apply = function(k, on){ h.classList.toggle('a11y-' + k, on); var b = pan.querySelector('[data-k="' + k + '"]'); if (b) b.setAttribute('aria-pressed', on); store.set(k, on ? '1' : ''); if (k === 'still') window.__a11yStill = on; };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  opts.forEach(function(o){ if (store.get(o[0]) === '1' || (o[0] === 'still' && reduce && store.get('still') !== '')) apply(o[0], true); });
+  var open = function(on){ pan.classList.toggle('on', on); btn.setAttribute('aria-expanded', on); if (on) pan.querySelector('button[data-k]').focus(); else btn.focus(); };
+  btn.onclick = function(){ open(!pan.classList.contains('on')); };
+  pan.querySelector('.a11y-x').onclick = function(){ open(false); };
+  d.addEventListener('keydown', function(e){ if (e.key === 'Escape' && pan.classList.contains('on')) open(false); });
+  pan.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k) apply(b.dataset.k, b.getAttribute('aria-pressed') !== 'true');
+    if (b.hasAttribute('data-reset')) opts.forEach(function(o){ apply(o[0], false); });
+    if (b.hasAttribute('data-stmt')) stmt(); });
+  var dlg;
+  function stmt(){
+    if (!dlg){ dlg = d.createElement('dialog'); dlg.className = 'a11y-dlg'; dlg.setAttribute('aria-label', 'הצהרת נגישות');
+      dlg.innerHTML = '<h2>הצהרת נגישות</h2>' +
+      '<p>' + (C.business || 'העסק') + ' רואה חשיבות בכך שכל אדם, כולל אנשים עם מוגבלות, יוכל להשתמש באתר בקלות.</p>' +
+      '<p>האתר נבנה לפי הנחיות התקן הישראלי ת"י 5568 לנגישות תכנים באינטרנט, ברמה AA, המבוסס על הנחיות WCAG הבינלאומיות.</p>' +
+      '<p><b>מה עשינו באתר:</b> מבנה כותרות ותגיות שקוראי מסך מבינים, ניווט מלא במקלדת עם סימון ברור של המיקום, טקסט חלופי לתמונות, ניגודיות צבעים, קישור לדילוג לתוכן, אפשרות לעצור אנימציות, ותפריט נגישות להגדלת טקסט, ניגודיות גבוהה, שחור לבן, הדגשת קישורים, גופן קריא וסמן גדול.</p>' +
+      '<p>אם נתקלתם בבעיה או בחלק שאינו נגיש, נשמח לשמוע ולתקן.</p>' +
+      '<p><b>יצירת קשר בנושא נגישות:</b> ' + (C.business || '') + (C.phone ? ', טלפון <a href="tel:' + C.phone.replace(/-/g,'') + '">' + C.phone + '</a>' : '') + '</p>' +
+      '<p>ההצהרה עודכנה בתאריך ' + (C.date || '') + '.</p><form method="dialog"><button>סגירה</button></form>';
+      d.body.appendChild(dlg); }
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+})();
+</script>
+</body></html>
