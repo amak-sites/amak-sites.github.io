@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הצעה ליצחק: מערכת קליטת פניות | אור במיזוג</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../or-bemizug-site/img/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#06101C;--deep:#0B1A2C;--panel:#0F2238;--line:#1E3550;--mist:#9DB2C8;--snow:#EEF4FA;--cool:#14A6DC;--cool2:#8EDBFF}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--snow);font-family:Heebo,system-ui,sans-serif;line-height:1.6;font-size:17px}
+.w{width:min(1080px,92vw);margin:0 auto}
+a{color:var(--cool2)}
+.eb{color:var(--cool2);font-size:13px;letter-spacing:.2em;font-weight:500}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:14px 0 16px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,40px);margin:10px 0 18px;line-height:1.15}
+.hero{padding:60px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center}
+.hero p{color:var(--mist);font-size:19px;max-width:48ch}
+.phone{width:300px;height:610px;margin:0 auto;border:10px solid #1B2A3D;border-radius:40px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(20,166,220,.18)}
+.phone iframe{width:100%;height:100%;border:0}
+.btn{display:inline-block;background:var(--cool);color:#04111D;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.o{background:none;border:1px solid var(--line);color:var(--snow);font-weight:500}
+sec,section{display:block;padding:60px 0;border-top:1px solid var(--line)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.flow li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;counter-increment:s}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--cool);color:#04111D;font-weight:800;margin-bottom:12px}
+.flow b{display:block;font-size:18px;margin-bottom:6px}.flow p{margin:0;color:var(--mist);font-size:15px}
+.tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tpl div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.tpl h3{margin:0 0 10px;font-size:17px}
+.tpl pre{white-space:pre-wrap;unicode-bidi:plaintext;text-align:right;font:inherit;font-size:15px;color:#D4E1EE;background:var(--deep);border-radius:10px;padding:14px;margin:0 0 12px;flex:1}
+.tpl button{align-self:flex-start;background:none;border:1px solid var(--cool);color:var(--cool2);border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.gets{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;list-style:none;padding:0;margin:0}
+.gets li{padding:12px 30px 12px 0;border-bottom:1px solid var(--line);position:relative}
+.gets li::before{content:"✓";position:absolute;right:0;color:var(--cool);font-weight:800}
+.price{background:linear-gradient(135deg,#0F2B48,#0A1B2E);border:1px solid #23507A;border-radius:22px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.price .n{font-size:84px;font-weight:800;line-height:1}.price .n small{font-size:22px;font-weight:400;color:var(--mist)}
+.price ul{margin:0;padding:0 18px 0 0;color:#D4E1EE}
+.price li{margin:6px 0}
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:20px}
+.calc b{color:var(--cool2)}
+footer{padding:30px 0;color:var(--mist);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero,.price{grid-template-columns:1fr}.flow,.tpl{grid-template-columns:1fr}.gets{grid-template-columns:1fr}.phone{width:280px;height:560px}.price{padding:26px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main>
+<div class="w hero">
+  <div>
+    <span class="eb">הצעה ליצחק · אור במיזוג</span>
+    <h1>אף פנייה לא נופלת בין הכיסאות.</h1>
+    <p>לקוח מתקשר, המשרד שולח לו קישור, הוא ממלא את הפרטים בדקה, והפנייה נוחתת אצלך בוואטסאפ ובמייל, עם תזכורת אם לא חזרתם אליו תוך 24 שעות.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><a class="btn" href="../" target="_blank" rel="noopener">לנסות את הטופס</a><a class="btn o" href="#price">כמה זה עולה</a></div>
+  </div>
+  <div class="phone"><iframe src="../" title="תצוגה של טופס הפנייה ללקוח" loading="lazy"></iframe></div>
+</div>
+
+<section><div class="w">
+  <span class="eb">איך זה עובד</span><h2>4 צעדים, בלי אפליקציה ובלי סיסמה</h2>
+  <ol class="flow">
+    <li><b>לקוח מתקשר</b><p>או כותב בוואטסאפ, בפייסבוק, או משאיר הודעה.</p></li>
+    <li><b>המשרד שולח קישור</b><p>הודעה מוכנה אחת, בוואטסאפ, ב-SMS או במייל. 5 שניות.</p></li>
+    <li><b>הלקוח ממלא</b><p>שם, טלפון, יישוב, מה צריך ומתי נוח לחזור. דקה.</p></li>
+    <li><b>הפנייה אצלך</b><p>בוואטסאפ, במייל ובטבלה מסודרת. כל בוקר: מי עוד מחכה.</p></li>
+  </ol>
+</div></section>
+
+<section><div class="w">
+  <span class="eb">הודעות מוכנות למשרד</span><h2>מעתיקים, שולחים, זהו</h2>
+  <div class="tpl" id="tpl"></div>
+</div></section>
+
+<section><div class="w">
+  <span class="eb">מה מקבלים</span><h2>מערכת שעובדת בשבילך</h2>
+  <ul class="gets">
+    <li>קישור קבוע לטופס פנייה בעיצוב של אור במיזוג</li>
+    <li>כל פנייה מגיעה בוואטסאפ, מסודרת ומוכנה למענה</li>
+    <li>מייל על כל פנייה חדשה, עם כפתור לחזור ללקוח</li>
+    <li>טבלת פניות בגוגל שיטס, נפתחת גם מהנייד</li>
+    <li>סטטוס לכל פנייה: חדש, חזרנו, נשלחה הצעה, נסגר</li>
+    <li>כל בוקר ב-8: מייל עם מי שמחכה יותר מ-24 שעות</li>
+    <li>כפתור "השאירו פרטים" גם באתר שלך, לאותה מערכת</li>
+    <li>הקמה, חיבור ובדיקה עליי. אתה לא נוגע בכלום</li>
+  </ul>
+</div></section>
+
+<section id="price"><div class="w">
+  <div class="price">
+    <div><span class="eb">המחיר</span><div class="n">99 <small>₪ לחודש</small></div><p style="color:var(--mist);margin:10px 0 0">ההקמה כלולה. בלי התחייבות, מבטלים מתי שרוצים.</p></div>
+    <div><ul><li>מוכן לעבודה תוך 3 ימי עבודה</li><li>הנתונים בחשבון הגוגל שלך, שלך לתמיד</li><li>משלמים רק אחרי שראית שזה עובד</li><li>ביט, פייפאל או העברה בנקאית</li></ul>
+    <a class="btn" id="yes" target="_blank" rel="noopener" style="margin-top:18px">יאללה, תקימי לי</a></div>
+  </div>
+  <div class="calc">עסקת מזגן אחת שלא הלכה לאיבוד מכסה את המערכת <b>לחודשים</b>.</div>
+</div></section>
+</main>
+<footer><div class="w">הוכן עבור אור במיזוג · הצעה אישית, לא לפרסום</div></footer>
+<p class="sr" aria-live="polite" id="live"></p>
+<script>
+var LINK='https://sites.operoagents.com/or-bemizug-pniya/';
+var T=[['וואטסאפ','היי, כאן אור במיזוג 👋\nכדי שנחזור אליך עם תשובה מסודרת, מלא/י כאן את הפרטים (דקה אחת):\n'+LINK+'\nנחזור אליך תוך 24 שעות.'],
+['SMS','אור במיזוג: למילוי פרטי הפנייה (דקה): '+LINK+' נחזור אליך תוך 24 שעות.'],
+['מייל','נושא: הפנייה שלך לאור במיזוג\n\nשלום,\nתודה שפנית לאור במיזוג.\nכדי שנחזור אליך עם תשובה מדויקת, נשמח שתמלא/י את הפרטים כאן:\n'+LINK+'\n\nנחזור אליך תוך 24 שעות.\nאור במיזוג · 050-646-4106']];
+document.getElementById('tpl').innerHTML=T.map(function(t,i){return '<div><h3>'+t[0]+'</h3><pre id="t'+i+'">'+t[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre><button type="button" data-i="'+i+'">העתקה</button></div>'}).join('');
+document.getElementById('tpl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=T[+b.dataset.i][1];(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){b.textContent='הועתק ✓';document.getElementById('live').textContent='ההודעה הועתקה'}).catch(function(){var r=document.createRange();r.selectNodeContents(document.getElementById('t'+b.dataset.i));getSelection().removeAllRanges();getSelection().addRange(r)})});
+document.getElementById('yes').href='https://wa.me/972539232024?text='+encodeURIComponent('היי אסתר, ראיתי את מערכת הפניות לאור במיזוג. רוצה שתקימי');
+</script>
+</body>
+</html>

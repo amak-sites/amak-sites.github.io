@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פנייה לאור במיזוג | נחזור אליכם תוך 24 שעות</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../or-bemizug-site/img/favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#06101C;--deep:#0B1A2C;--panel:#0F2238;--line:#1E3550;--mist:#8FA6BF;--snow:#EEF4FA;--cool:#14A6DC;--cool2:#8EDBFF}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#10294A,var(--night) 60%);color:var(--snow);font-family:Heebo,system-ui,sans-serif;min-height:100vh;line-height:1.55}
+.w{width:min(560px,92vw);margin:0 auto;padding:28px 0 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:26px}.top img{width:46px;height:46px}.top b{font-size:20px;display:block}.top small{color:var(--mist)}
+h1{font-size:30px;margin:0 0 8px;line-height:1.2}.lead{color:var(--mist);margin:0 0 22px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(20,166,220,.12);border:1px solid rgba(20,166,220,.35);color:var(--cool2);padding:6px 14px;border-radius:30px;font-size:14px;margin-bottom:18px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-size:14px;font-weight:500;margin:16px 0 6px}label:first-child{margin-top:0}
+label span{color:var(--mist);font-weight:400}
+input,select,textarea{width:100%;background:var(--deep);border:1px solid var(--line);color:var(--snow);border-radius:10px;padding:13px 14px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cool);border-color:var(--cool)}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch input{position:absolute;opacity:0;width:1px;height:1px}
+.ch label{margin:0;font-weight:400;border:1px solid var(--line);border-radius:30px;padding:9px 15px;cursor:pointer;background:var(--deep)}
+.ch input:checked+label{background:var(--cool);border-color:var(--cool);color:#04111D;font-weight:500}
+.ch input:focus-visible+label{outline:2px solid var(--cool2)}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{font-size:14px;font-weight:500;margin-bottom:8px;padding:0}
+.go{margin-top:22px;width:100%;background:var(--cool);color:#04111D;border:0;border-radius:12px;padding:16px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.go:hover{background:var(--cool2)}
+.err{color:#FFB4B4;font-size:14px;margin-top:10px;min-height:1em}
+.done{display:none;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px 22px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--cool);color:#04111D;display:grid;place-items:center;font-size:32px;margin:0 auto 16px;font-weight:700}
+.done h2{margin:0 0 8px}.done p{color:var(--mist);margin:0 0 6px}
+.foot{text-align:center;color:var(--mist);font-size:13px;margin-top:20px}.foot a{color:var(--cool2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<main class="w">
+  <div class="top"><img src="../or-bemizug-site/img/orb-icon-transparent.png" alt=""><div><b>אור במיזוג</b><small>מזגנים ומערכות מיזוג · מעיין צבי</small></div></div>
+  <div id="formWrap">
+    <span class="pill">⏱ נחזור אליכם תוך 24 שעות</span>
+    <h1>ספרו לנו מה צריך</h1>
+    <p class="lead">דקה אחת למלא, ואנחנו חוזרים אליכם עם תשובה מסודרת.</p>
+    <form id="f" novalidate>
+      <label for="n">שם מלא</label><input id="n" name="name" autocomplete="name" required>
+      <label for="p">טלפון</label><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+      <label for="c">יישוב</label><input id="c" name="city" autocomplete="address-level2">
+      <fieldset><legend>במה אפשר לעזור?</legend><div class="ch" id="need"></div></fieldset>
+      <label for="r">לאיזה חלל? <span>(לא חובה)</span></label><input id="r" name="room" placeholder="למשל: חדר שינה 12 מ״ר, סלון פתוח">
+      <fieldset><legend>מתי נוח שנחזור?</legend><div class="ch" id="when"></div></fieldset>
+      <label for="t">עוד משהו שכדאי שנדע? <span>(לא חובה)</span></label><textarea id="t" name="notes" rows="3"></textarea>
+      <button class="go" type="submit">שליחת הפנייה</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </div>
+  <div class="done" id="done" tabindex="-1">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2>הפנייה התקבלה</h2>
+    <p id="dname"></p>
+    <p>נחזור אליכם תוך 24 שעות, בשעות הפעילות.</p>
+    <p style="margin-top:14px">דחוף? <a href="tel:0506464106" style="color:var(--cool2)">050-646-4106</a></p>
+  </div>
+  <p class="foot">אור במיזוג · אזור התעשייה מעיין צבי · <a href="tel:0506464106">050-646-4106</a></p>
+</main>
+<script>
+var NEED=['מזגן חדש','מיני מרכזי','תקלה או שירות','שטיפת מזגן','ציוד וחלקים','אחר'],WHEN=['בוקר','צהריים','אחר הצהריים','לא משנה'];
+function chips(id,list,name,type){document.getElementById(id).innerHTML=list.map(function(x,i){return '<input type="'+type+'" name="'+name+'" id="'+name+i+'" value="'+x+'"'+(type==='radio'&&i===list.length-1?' checked':'')+'><label for="'+name+i+'">'+x+'</label>'}).join('')}
+chips('need',NEED,'need','checkbox');chips('when',WHEN,'when','radio');
+var OWNER_WA='972506464106',CRM_URL='';
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var f=e.target,err=document.getElementById('err');
+ var name=f.name.value.trim(),phone=f.phone.value.replace(/[^\d+]/g,'');
+ if(!name){err.textContent='נא למלא שם';f.name.focus();return}
+ if(phone.length<9){err.textContent='נא למלא מספר טלפון תקין';f.phone.focus();return}
+ err.textContent='';
+ var need=[].map.call(f.querySelectorAll('[name=need]:checked'),function(x){return x.value}).join(', ')||'לא צוין';
+ var when=(f.querySelector('[name=when]:checked')||{}).value||'';
+ var lead={name:name,phone:f.phone.value.trim(),city:f.city.value.trim(),need:need,room:f.room.value.trim(),when:when,notes:f.notes.value.trim(),source:'קישור פנייה',ts:new Date().toISOString()};
+ if(CRM_URL){try{fetch(CRM_URL,{method:'POST',mode:'no-cors',body:JSON.stringify(lead)})}catch(x){}}
+ var msg='פנייה חדשה מהקישור 🔔\nשם: '+lead.name+'\nטלפון: '+lead.phone+(lead.city?'\nיישוב: '+lead.city:'')+'\nצריך: '+lead.need+(lead.room?'\nחלל: '+lead.room:'')+'\nנוח לחזור: '+lead.when+(lead.notes?'\nהערות: '+lead.notes:'');
+ window.open('https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(msg),'_blank');
+ document.getElementById('formWrap').style.display='none';var d=document.getElementById('done');d.style.display='block';document.getElementById('dname').textContent='תודה '+name.split(' ')[0]+', הפרטים אצלנו.';d.focus();
+});
+</script>
+</body>
+</html>
