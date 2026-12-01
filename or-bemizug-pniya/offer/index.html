@@ -87,11 +87,11 @@ footer{padding:30px 0;color:var(--mist);font-size:13px;border-top:1px solid var(
 
 <section id="price"><div class="w">
   <div class="price">
-    <div><span class="eb">המחיר</span><div class="n">99 <small>₪ לחודש</small></div><p style="color:var(--mist);margin:10px 0 0">ההקמה כלולה. בלי התחייבות, מבטלים מתי שרוצים.</p></div>
+    <div><span class="eb">המחיר</span><div class="n">199 <small>₪ לשנה</small></div><p style="color:var(--mist);margin:10px 0 0">ההקמה כלולה. בלי התחייבות, מבטלים מתי שרוצים.</p></div>
     <div><ul><li>מוכן לעבודה תוך 3 ימי עבודה</li><li>הנתונים בחשבון הגוגל שלך, שלך לתמיד</li><li>משלמים רק אחרי שראית שזה עובד</li><li>ביט, פייפאל או העברה בנקאית</li></ul>
     <a class="btn" id="yes" target="_blank" rel="noopener" style="margin-top:18px">יאללה, תקימי לי</a></div>
   </div>
-  <div class="calc">עסקת מזגן אחת שלא הלכה לאיבוד מכסה את המערכת <b>לחודשים</b>.</div>
+  <div class="calc">עסקת מזגן אחת שלא הלכה לאיבוד מכסה את המערכת <b>לכל השנה</b>.</div>
 </div></section>
 </main>
 <footer><div class="w">הוכן עבור אור במיזוג · הצעה אישית, לא לפרסום</div></footer>
@@ -103,7 +103,7 @@ var T=[['וואטסאפ','היי, כאן אור במיזוג 👋\nכדי שנח
 ['מייל','נושא: הפנייה שלך לאור במיזוג\n\nשלום,\nתודה שפנית לאור במיזוג.\nכדי שנחזור אליך עם תשובה מדויקת, נשמח שתמלא/י את הפרטים כאן:\n'+LINK+'\n\nנחזור אליך תוך 24 שעות.\nאור במיזוג · 050-646-4106']];
 document.getElementById('tpl').innerHTML=T.map(function(t,i){return '<div><h3>'+t[0]+'</h3><pre id="t'+i+'">'+t[1].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre><button type="button" data-i="'+i+'">העתקה</button></div>'}).join('');
 document.getElementById('tpl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var s=T[+b.dataset.i][1];(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){b.textContent='הועתק ✓';document.getElementById('live').textContent='ההודעה הועתקה'}).catch(function(){var r=document.createRange();r.selectNodeContents(document.getElementById('t'+b.dataset.i));getSelection().removeAllRanges();getSelection().addRange(r)})});
-document.getElementById('yes').href='https://wa.me/972539232024?text='+encodeURIComponent('היי אסתר, ראיתי את מערכת הפניות לאור במיזוג. רוצה שתקימי');
+document.getElementById('yes').href='https://sites.operoagents.com/pay/?n='+encodeURIComponent('אור במיזוג')+'&p=199&pkg='+encodeURIComponent('מערכת פניות (CRM) לשנה, כולל הקמה');
 </script>
 </body>
 </html>

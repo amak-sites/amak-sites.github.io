@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סיכום הזמנה ותשלום | האתר שלך</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2ED;--card:#fff;--ink:#18181B;--mute:#5B5B63;--line:#E4DED4;--acc:#1F6F5C;--acc2:#E8F3EF}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,sans-serif;line-height:1.55}
+.w{width:min(640px,92vw);margin:0 auto;padding:34px 0 60px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row label{flex:1;cursor:pointer}.row small{display:block;color:var(--mute);font-size:13px}
+.row b.pr{white-space:nowrap}
+.row input{width:22px;height:22px;accent-color:var(--acc)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:14px;border-top:2px solid var(--ink)}
+.tot b{font-size:34px;font-weight:800}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.m{border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;background:var(--card)}
+.m h3{margin:0 0 4px;font-size:18px}.m p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.cp{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+.cp span{color:var(--mute);font-size:13px}
+.cp button{background:none;border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;flex:none}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:15px;font-size:17px;margin-top:10px}
+.pp{background:#FFC439;color:#111}.wa{background:#17704A;color:#fff}
+.tag{display:inline-block;background:var(--acc2);color:var(--acc);font-size:12px;font-weight:700;border-radius:20px;padding:3px 10px;margin-inline-start:6px;vertical-align:middle}
+ol{margin:0;padding-inline-start:20px;color:var(--mute)}ol li{margin:4px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="w">
+  <h1 id="h1">סיכום ההזמנה</h1>
+  <p class="sub">משלמים רק אחרי שראית את האתר באוויר ואישרת אותו.</p>
+  <section class="card" aria-labelledby="ch"><h2 id="ch">מה בהזמנה</h2><div id="cart"></div>
+    <div class="tot"><span>לתשלום עכשיו</span><b id="total"></b></div>
+    <p class="note" id="mnote"></p></section>
+  <h2 style="margin:24px 0 12px">איך משלמים?</h2>
+  <div class="m"><h3>ביט <span class="tag">הכי מהיר</span></h3><p>מעבירים את הסכום למספר הזה:</p>
+    <div class="cp"><div><span>מספר לביט</span><br><b>052-5543759</b></div><button type="button" data-c="0525543759">העתקה</button></div></div>
+  <div class="m"><h3>פייפאל או כרטיס אשראי</h3><p>תשלום מאובטח דרך פייפאל. אפשר לשלם גם בכרטיס אשראי, בלי חשבון פייפאל.</p>
+    <a class="btn pp" id="ppl" target="_blank" rel="noopener">לתשלום בפייפאל או באשראי</a></div>
+  <div class="m"><h3>העברה בנקאית</h3>
+    <div class="cp"><div><span>שם המוטב</span><br><b>אסתר מיכל קציר</b></div><button type="button" data-c="אסתר מיכל קציר">העתקה</button></div>
+    <div class="cp"><div><span>בנק</span><br><b>הפועלים (12)</b></div><button type="button" data-c="12">העתקה</button></div>
+    <div class="cp"><div><span>סניף</span><br><b>568</b></div><button type="button" data-c="568">העתקה</button></div>
+    <div class="cp"><div><span>חשבון</span><br><b>311698</b></div><button type="button" data-c="311698">העתקה</button></div></div>
+  <section class="card" aria-labelledby="ah" style="margin-top:22px"><h2 id="ah">אחרי התשלום</h2>
+    <ol><li>שולחים צילום של האישור בוואטסאפ, בכפתור למטה.</li><li>הקבלה נשלחת למייל באותו יום.</li><li>מחברים את הכתובת, והאתר עובר למקום הקבוע שלו.</li></ol>
+    <a class="btn wa" id="done" target="_blank" rel="noopener">שילמתי, שליחת אישור בוואטסאפ</a></section>
+  <p class="note" style="text-align:center">מהשנה השנייה: 349 ₪ לשנה לאחסון ותחזוקה, עם תזכורת לפני.</p>
+  <p class="sr" aria-live="polite" id="live"></p>
+</main>
+<script>
+var Q=new URLSearchParams(location.search),fmt=function(n){return n.toLocaleString('he-IL')+' ₪'};
+var biz=Q.get('n')||'',base=parseInt(Q.get('p')||'999',10)||999,pkg=Q.get('pkg')||'אתר עמוד אחד, הכל כלול לשנה הראשונה';
+var I=[{k:'base',t:pkg,d:'עיצוב, תוכן, דומיין, אחסון, פרופיל גוגל ושינוי אחד בחודש',p:base,fixed:true},
+{k:'a',t:'נגישות',d:'תפריט נגישות והצהרת נגישות לפי ת"י 5568. חובה בחוק לעסק שנותן שירות לציבור',p:199},
+{k:'c',t:'מערכת פניות (CRM)',d:'טופס פנייה, כל פנייה בוואטסאפ ובמייל, טבלה ותזכורת יומית. לשנה',p:199},
+{k:'w',t:'מאמר כל שבוע',d:'שולחים לי, אני עורכת ומעלה. חודשי, בלי התחייבות',p:111,monthly:true}];
+I.forEach(function(x){x.on=x.fixed||Q.get(x.k)==='1'});
+if(biz)document.getElementById('h1').textContent='סיכום ההזמנה: '+biz;
+var cart=document.getElementById('cart');
+cart.innerHTML=I.map(function(x,i){return '<div class="row"><input type="checkbox" id="i'+i+'" data-i="'+i+'"'+(x.on?' checked':'')+(x.fixed?' disabled':'')+'><label for="i'+i+'">'+x.t+'<small>'+x.d+'</small></label><b class="pr">'+fmt(x.p)+(x.monthly?' לחודש':'')+'</b></div>'}).join('');
+cart.addEventListener('change',function(e){var x=I[+e.target.dataset.i];x.on=e.target.checked;upd()});
+function upd(){var t=0,names=[];I.forEach(function(x){if(x.on){t+=x.p;names.push(x.t)}});
+ document.getElementById('total').textContent=fmt(t);
+ document.getElementById('mnote').textContent=I[3].on?'המאמרים: התשלום הראשון כלול כאן, ואחר כך 111 ₪ בכל חודש.':'';
+ document.getElementById('live').textContent='סה"כ '+fmt(t);
+ var item=(biz?biz+' - ':'')+names.join(' + ');
+ document.getElementById('ppl').href='https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business='+encodeURIComponent('backtosource@walla.co.il')+'&currency_code=ILS&amount='+t+'&item_name='+encodeURIComponent(item.slice(0,120));
+ document.getElementById('done').href='https://wa.me/972539232024?text='+encodeURIComponent('היי אסתר, שילמתי '+fmt(t)+(biz?' עבור '+biz:'')+'.\nבהזמנה: '+names.join(', ')+'\nמצרף/ת צילום אישור:');}
+upd();
+document.addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;var s=b.dataset.c;
+ (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){b.textContent='הועתק ✓';document.getElementById('live').textContent='הועתק';setTimeout(function(){b.textContent='העתקה'},1800)}).catch(function(){})});
+</script>
+</body>
+</html>

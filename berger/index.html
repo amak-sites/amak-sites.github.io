@@ -816,8 +816,8 @@ const SITE = {"demo": true, "slug": "berger", "business": "ברגר אינסטל
 })();
 </script>
 
-<script>window.UPG={"name": "ברגר אינסטלציה", "wa": "972528006791", "trades": ["איתור נזילה", "תיקון", "אינסטלציה כללית", "אחר"]};</script>
-<script>/* Lead form section + add-ons card (articles 111, CRM 99). Config: window.UPG = {name, wa, trades:[...], articles:true, crm:true} */
+<script>window.UPG={"name": "ברגר אינסטלציה", "wa": "972528006791", "trades": ["איתור נזילה", "תיקון", "אינסטלציה כללית", "אחר"], "biz": "ברגר אינסטלציה"};</script>
+<script>/* Lead form section + add-ons card (cart: a11y 199, CRM 199/yr, articles 111/mo -> /pay/). Config: window.UPG = {name, wa, trades, base, pkg, biz, articles, crm} */
 (function(){
   var C = window.UPG || {}; var main = document.querySelector('main') || document.getElementById('app'); if (!main) return;
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
@@ -856,15 +856,30 @@ const SITE = {"demo": true, "slug": "berger", "business": "ברגר אינסטל
       var msg = 'פנייה חדשה מהאתר\nשם: ' + n.value.trim() + '\nטלפון: ' + p.value.trim() + '\nנושא: ' + f.querySelector('#ld-s').value + (f.querySelector('#ld-m').value.trim() ? '\n' + f.querySelector('#ld-m').value.trim() : '');
       ok.textContent = 'נשלח, תודה!'; if (C.wa) window.open('https://wa.me/' + C.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); });
   }
-  // 2. add-ons under the offer card
+  // 2. add-ons cart under the offer card -> /pay/
   if (offer){
     var anchor = offer.querySelector('.offer-card, .ocard, .card') || offer.querySelector('.wrap') || offer;
-    var box = document.createElement('div'); box.className = 'addons';
-    var h = '';
-    if (C.crm !== false) h += '<div class="addon2"><small>תוספת לבחירה</small><h3>מעקב לקוחות (CRM)</h3><div><b class="p">99 ₪</b> לחודש</div><p>כל פנייה מהטופס נשמרת בטבלה שלך, עם תזכורת כל בוקר למי לא חזרת וסטטוס לכל לקוח. בלי התחייבות.</p></div>';
-    if (C.articles !== false) h += '<div class="addon2"><small>תוספת לבחירה</small><h3>מאמר כל שבוע</h3><div><b class="p">111 ₪</b> לחודש</div><p>שולחים לי את המאמר בוואטסאפ או בטופס, ואני עוברת, מסדרת לגוגל ומתזמנת לעלייה כל שבוע. בלי התחייבות.</p></div>';
-    box.innerHTML = h;
+    var base = C.base || 999, pkg = C.pkg || 'אתר עמוד אחד, הכל כלול לשנה הראשונה';
+    var A = [{k:'a',t:'נגישות',p:199,u:'',d:'תפריט נגישות והצהרת נגישות לפי ת"י 5568. חובה בחוק לעסק שנותן שירות לציבור. אפשר לנסות בכפתור הנגישות באתר הזה.'},
+             {k:'c',t:'מערכת פניות (CRM)',p:199,u:'לשנה',d:'טופס פנייה, כל פנייה מגיעה בוואטסאפ ובמייל, טבלה מסודרת ותזכורת כל בוקר למי לא חזרת.'}];
+    if (C.articles !== false) A.push({k:'w',t:'מאמר כל שבוע',p:111,u:'לחודש',d:'שולחים לי בוואטסאפ או בטופס, ואני עורכת, מסדרת לגוגל ומעלה. בלי התחייבות.'});
+    var box = document.createElement('div'); box.className = 'addons'; box.setAttribute('role','group'); box.setAttribute('aria-label','תוספות לבחירה');
+    box.innerHTML = A.map(function(x,i){ return '<button type="button" class="addon2" aria-pressed="false" data-i="'+i+'"><small>תוספת לבחירה</small><h3>'+x.t+'</h3><div><b class="p">'+x.p+' ₪</b> '+x.u+'</div><p>'+x.d+'</p><span class="tg">+ הוספה להזמנה</span></button>'; }).join('') +
+      '<div class="cartbar"><div><small>סה"כ להזמנה</small><b id="up-tot"></b></div><a class="cartgo" id="up-go">להזמנה ותשלום ←</a></div>';
+    var st = document.createElement('style');
+    st.textContent = '.addons{grid-template-columns:repeat(3,minmax(0,1fr))!important}.addon2{display:block;text-align:right;font:inherit;color:inherit;background:transparent;cursor:pointer;transition:.2s}.addon2 .tg{display:inline-block;margin-top:10px;font-weight:700;font-size:14px}.addon2[aria-pressed=true]{border-style:solid;box-shadow:inset 0 0 0 2px currentColor}.addon2[aria-pressed=true] .tg{font-size:0}.addon2[aria-pressed=true] .tg::before{content:"✓ נוסף להזמנה";font-size:14px}' +
+      '.cartbar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:18px;border:1.5px solid currentColor}.cartbar small{display:block;font-size:13px;opacity:.75}.cartbar b{font-size:28px}.cartgo{display:inline-block;padding:14px 24px;border-radius:12px;background:#17704A;color:#fff!important;text-decoration:none;font-weight:700}' +
+      '@media(max-width:820px){.addons{grid-template-columns:minmax(0,1fr)!important}}';
+    document.head.appendChild(st);
     if (anchor === offer) offer.appendChild(box); else anchor.after(box);
+    var biz = C.biz || document.title.split(/[|\-–]/)[0].trim();
+    var on = {};
+    var upd = function(){ var t = base, q = 'n='+encodeURIComponent(biz)+'&p='+base+'&pkg='+encodeURIComponent(pkg);
+      A.forEach(function(x){ if (on[x.k]){ t += x.p; q += '&'+x.k+'=1'; } });
+      box.querySelector('#up-tot').textContent = t.toLocaleString('he-IL') + ' ₪';
+      box.querySelector('#up-go').href = 'https://sites.operoagents.com/pay/?' + q; };
+    box.addEventListener('click', function(e){ var b = e.target.closest('.addon2'); if (!b) return; var x = A[+b.dataset.i]; on[x.k] = !on[x.k]; b.setAttribute('aria-pressed', on[x.k]); upd(); });
+    upd();
   }
 })();
 </script>
