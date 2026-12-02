@@ -297,7 +297,7 @@ footer{padding:2.2rem 1.25rem 3rem;text-align:center;color:var(--ink-soft);font-
    <button class="btn soft" type="button" data-breathe><span class="ring" aria-hidden="true"></span>לנשום איתי דקה</button>
   </div>
  </div>
- <div class="hero-side"><div class="hint">לגעת בכדור. הוא מגיב<i></i></div></div>
+ <div class="hero-side"><div class="hint">לגעת. האבנים מגיבות<i></i></div></div>
 </section>
 
 <section class="s" id="bring" aria-labelledby="h-bring">
@@ -569,6 +569,17 @@ const geo=new THREE.IcosahedronGeometry(1,small?36:64);
 const mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:vert,fragmentShader:frag});
 const orb=new THREE.Mesh(geo,mat);
 const group=new THREE.Group();group.add(orb);scene.add(group);
+const vert2=noise+`
+uniform float uTime,uTension,uPStr,uPulse;uniform float uAmp;uniform vec3 uPointer;varying vec3 vN;varying vec3 vV;varying float vD;
+void main(){float d=(snoise(position*1.4+vec3(uTime*.18))*.07+snoise(position*2.8+vec3(uTime*(.3+uTension*.8)))*.035*uTension+uPulse*.05*sin(length(position)*9.-uTime*6.))*uAmp;
+vec3 P=position+normal*d;vD=d*3.+snoise(position*2.+uTime*.1)*.15;vec4 mv=modelViewMatrix*vec4(P,1.);vV=-mv.xyz;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*mv;}`;
+const U2=Object.assign({},U,{uAmp:{value:1}});const U3=Object.assign({},U,{uAmp:{value:0}});
+const mat2=new THREE.ShaderMaterial({uniforms:U2,vertexShader:vert2,fragmentShader:frag});
+const mat3=new THREE.ShaderMaterial({uniforms:U3,vertexShader:vert2,fragmentShader:frag});
+orb.scale.set(.7,.36,.62);orb.position.y=-.5;
+const s2=new THREE.Mesh(geo,mat);s2.scale.set(.5,.27,.46);group.add(s2);const s3=new THREE.Mesh(geo,mat);s3.scale.set(.32,.2,.3);group.add(s3);
+let V=(T)=>{s2.position.set(Math.sin(T*.5)*.04,.08,0);s3.position.set(Math.sin(T*.5+1)*.06,.5,0);s2.rotation.y=T*.07;s3.rotation.y=-T*.09;orb.rotation.x=0};
+
 
 /* halo */
 const haloMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uDay:U.uDay,uTime:U.uTime},
@@ -625,7 +636,7 @@ function loop(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);las
  // breath
  const bTarget=S.mode==='breath'?(S.breathTarget||1):1;const bk=RM?1:1-Math.exp(-dt*(S.mode==='breath'?1000/(S.breathDur||4000)*2.2:3));br+=(bTarget-br)*bk;
  group.position.set(cur.x,cur.y,0);group.scale.setScalar(Math.max(.0001,cur.s*br));
- orb.rotation.y+=RM?0:dt*.08;orb.rotation.x=Math.sin(T*.13)*.2;
+ orb.rotation.y+=RM?0:dt*.08;orb.rotation.x=Math.sin(T*.13)*.2;if(V&&!RM)V(T,dt);
  // tension calms with scroll and in breath mode
  const tTension=S.mode==='breath'?.02:Math.max(.08,.62-(S.scrollP||0)*.9);
  U.uTension.value+=(tTension-U.uTension.value)*(1-Math.exp(-dt*1.5));
